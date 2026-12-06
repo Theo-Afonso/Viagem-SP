@@ -261,6 +261,49 @@ a:hover { color: var(--terra-deep); }
 }
 .card-link { font-size: .84rem; font-weight: 600; text-decoration: none; }
 .card-link:hover { text-decoration: underline; }
+.card-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 2px; }
+
+/* ---------- Roteiro do dia (timeline com horários) ---------- */
+.schedule {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 20px 14px; margin: 18px 0 6px;
+}
+.schedule-title { margin: 0 0 12px; font-size: 1.05rem; }
+.schedule-list {
+  list-style: none; margin: 0; padding: 0; position: relative;
+}
+.schedule-list::before {
+  content: ''; position: absolute; left: 52px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--line-strong);
+}
+.schedule-list .sch {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 6px 0 6px 0;
+}
+.sch-time {
+  flex: 0 0 42px; text-align: right; font-weight: 700; font-size: .84rem;
+  color: var(--green-deep); font-variant-numeric: tabular-nums; position: relative; z-index: 1;
+  background: var(--surface); padding: 2px 0 2px 6px;
+}
+.sch-label { font-size: .92rem; color: var(--ink-soft); }
+.sch-tag {
+  margin-left: auto; flex-shrink: 0; font-size: .64rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong);
+  color: var(--ink-faint); background: var(--bg);
+}
+.sch-family .sch-time { color: var(--terra-deep); }
+.sch-family .sch-label { color: var(--terra-deep); font-weight: 600; }
+.sch-family .sch-tag { background: var(--terra-soft); border-color: #e3c0b2; color: var(--terra-deep); }
+.sch-confirmed .sch-time { color: var(--green-deep); }
+.sch-confirmed .sch-tag { background: var(--green-soft); border-color: #c4d4c6; color: var(--green-deep); }
+.sch-food .sch-tag { background: var(--amber-soft); border-color: #e8d9ae; color: #6b4c12; }
+.sch-optional { opacity: .75; }
+.sch-optional .sch-label { font-style: italic; }
+.schedule-note {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong);
+  font-size: .78rem; color: var(--ink-faint);
+}
 
 /* Placeholder tipográfico p/ restaurantes */
 .photo-placeholder {

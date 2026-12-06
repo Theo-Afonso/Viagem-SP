@@ -36,7 +36,6 @@
     ibirapuera: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Parque_do_ibirapuera_visto_do_c%C3%A9u.jpg/960px-Parque_do_ibirapuera_visto_do_c%C3%A9u.jpg',
     mac_usp: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Fachada-mac-usp.jpg/960px-Fachada-mac-usp.jpg',
     jardim_botanico: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Imagens_da_Cidade_de_S%C3%A3o_Paulo_e_Zool%C3%B3gico_da_Capital_Paulista._%2832538300477%29.jpg/960px-Imagens_da_Cidade_de_S%C3%A3o_Paulo_e_Zool%C3%B3gico_da_Capital_Paulista._%2832538300477%29.jpg',
-    cantareira: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Pedra_Grande_-_Cantareira.webp/960px-Pedra_Grande_-_Cantareira.webp',
     museu_ipiranga: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Logo_Museu_do_Ipiranga_%E2%80%93_USP.svg/langpt-960px-Logo_Museu_do_Ipiranga_%E2%80%93_USP.svg.png',
     parque_independencia: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Webysther_20190304150755_-_Parque_da_Independ%C3%AAncia.jpg/960px-Webysther_20190304150755_-_Parque_da_Independ%C3%AAncia.jpg',
     rua_augusta: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rua_Augusta_esq_Luis_Coelho.jpg/960px-Rua_Augusta_esq_Luis_Coelho.jpg',
@@ -76,17 +75,21 @@
       address: 'Praça Charles Miller, s/n — Estádio do Pacaembu',
       lat: -23.5474227, lon: -46.6654699,
       desc: 'Dentro do Estádio do Pacaembu, conta a história do futebol e da cultura brasileira com instalações interativas.',
-      photo: IMG.museu_futebol, marker: 'alternative', status: 'alternative',
-      note: 'Alternativa de tarde no dia 26 — escolher entre o museu e o shopping, sem precisar fazer os dois.'
+      photo: IMG.museu_futebol, marker: 'attraction', status: 'suggested',
+      website: 'https://museudofutebol.org.br/',
+      hours: 'Terça a domingo, 9h às 18h (entrada até 17h) — aberto no sábado 26/12. Confirmar horário especial de dezembro.',
+      note: 'Parada do fim de tarde do dia 26, entre o Parque Augusta e o Pátio Higienópolis.'
     },
     'att-patio-higienopolis': {
       name: 'Shopping Pátio Higienópolis',
       category: 'Shopping e gastronomia',
       address: 'Av. Higienópolis, 618, Consolação',
       lat: -23.5421237, lon: -46.6573929,
-      desc: 'Shopping de porte médio com cafés, lojas e boas opções de comida — um plano de tarde tranquilo e coberto (útil em dia de calor ou chuva).',
-      photo: IMG.patio_higienopolis, marker: 'alternative', status: 'alternative',
-      note: 'Alternativa de tarde no dia 26 — plano mais relaxante para o dia da chegada. Jantar no shopping é possibilidade para a noite.'
+      desc: 'Shopping de porte médio com cafés, lojas e boas opções de comida — um plano tranquilo e coberto (útil em dia de calor ou chuva).',
+      photo: IMG.patio_higienopolis, marker: 'attraction', status: 'suggested',
+      website: 'https://www.patiohigienopolis.com.br/',
+      hours: 'Lojas de segunda a sábado, 10h às 22h; alimentação a partir das 11h. Confirmar horário especial de dezembro.',
+      note: 'Última parada do dia 26 — e o jantar pode ser aqui mesmo, nas opções de praça de alimentação e restaurantes do shopping.'
     },
     'att-trianon': {
       name: 'Parque Trianon (Tenente Siqueira Campos)',
@@ -103,6 +106,7 @@
       lat: -23.5614984, lon: -46.6559642,
       desc: 'O famoso museu suspenso de Lina Bo Bardi, com um dos maiores acervos de arte ocidental do hemisfério sul.',
       photo: IMG.masp, marker: 'attraction', status: 'optional',
+      website: 'https://masp.org.br/',
       hours: 'Fecha às segundas; horários especiais no fim de ano. Consultar masp.org.br antes de ir.',
       note: 'Opcional — visite os espaços culturais que mais interessarem. Aos domingos a Paulista é fechada para carros.'
     },
@@ -122,6 +126,7 @@
       lat: -23.5710990, lon: -46.6451748,
       desc: 'Casarão dos anos 1920 com jardim projetado por Burle Marx, exposições gratuitas e cafeteria, no trecho da Paulista perto do metrô Brigadeiro.',
       photo: IMG.casa_das_rosas, marker: 'attraction', status: 'optional',
+      website: 'https://casadasrosas.org.br/',
       note: 'Opcional — entrada gratuita. Confirmar horário de dezembro no site da Poiesis.'
     },
     'att-japan-house': {
@@ -131,6 +136,7 @@
       lat: -23.5706639, lon: -46.6446075,
       desc: 'Espaço dedicado ao Japão contemporâneo — exposições, loja, biblioteca e o restaurante Aizomê. Entrada gratuita.',
       photo: IMG.japan_house, marker: 'attraction', status: 'optional',
+      website: 'https://japanhousesp.com.br/',
       hours: 'Fecha às segundas. No domingo 27/12 abre normalmente; confirmar programação de dezembro.'
     },
     'att-itau-cultural': {
@@ -140,6 +146,7 @@
       lat: -23.5704483, lon: -46.6460318,
       desc: 'Arte brasileira e exposições interativas (como o rumo do acervo do Arte/Ciência). Entrada gratuita, na esquina da Paulista com a Rua Brigadeiro.',
       photo: IMG.itau_cultural, marker: 'attraction', status: 'optional',
+      website: 'https://www.itaucultural.org.br/',
       note: 'Opcional — entrada gratuita.'
     },
     'att-sesc-paulista': {
@@ -149,6 +156,7 @@
       lat: -23.5706535, lon: -46.6456933,
       desc: 'Ocupa o antigo prédio do Santander Cultural: exposições, rooftop com vista, café e programação para toda a família. Entrada gratuita.',
       photo: IMG.sesc_paulista, marker: 'attraction', status: 'optional',
+      website: 'https://sescsp.org.br/',
       note: 'Opcional — o terraço no último andar tem uma das melhores vistas gratuitas da avenida.'
     },
     'att-street-food-paulista': {
@@ -218,7 +226,8 @@
       lat: -23.5474, lon: -46.6368,
       desc: 'O antigo edifício do Banespa, com mirante no topo e vista de 360° de São Paulo.',
       photo: IMG.farol_santander, marker: 'alternative', status: 'alternative',
-      note: 'ATENÇÃO: geralmente fecha às segundas-feiras — e o dia 28/12 é segunda. Se o grupo quiser visitar, remarque para outro dia. Confirmar horários de dezembro.'
+      website: 'https://www.farolsantander.com.br/',
+      note: 'No dia 28/12 o plano é apenas PASSAR por ele (exterior): geralmente fecha às segundas — e o dia 28 é segunda. Se o grupo quiser subir ao mirante, remarque para outro dia.'
     },
     'att-ibirapuera': {
       name: 'Parque Ibirapuera',
@@ -235,6 +244,7 @@
       lat: -23.5864, lon: -46.6592,
       desc: 'Museu gratuito com grande coleção de arte moderna e contemporânea, num prédio de Niemeyer. Do terraço dá para ver o parque inteiro.',
       photo: IMG.mac_usp, marker: 'attraction', status: 'suggested',
+      website: 'https://mac.usp.br/',
       hours: 'Fecha às segundas. Na terça 29/12 deve abrir; conferir mac.usp.br.'
     },
     'att-jardim-botanico': {
@@ -242,35 +252,30 @@
       category: 'Parque botânico',
       address: 'Av. Miguel Estéfano, 3031, Água Funda (zona sul)',
       lat: -23.6386, lon: -46.6231,
-      desc: 'Mata atlântica preservada com lagos, trilhas de madeira e estufa de plantas. Saída mais silenciosa e contemplativa.',
+      desc: 'Mata atlântica preservada com lagos, trilhas de madeira e estufa de plantas. Saída mais silenciosa e contemplativa. Do lado ficam o Zoológico de São Paulo e o Parque do Estado — dá para combinar no mesmo passeio.',
       photo: IMG.jardim_botanico, marker: 'attraction', status: 'suggested',
-      note: 'Na zona sul da cidade — o deslocamento de carro/táxi do centro leva cerca de 40–50 min. Verificar horário de dezembro.'
+      website: 'https://jardimbotanico.com.br/',
+      note: 'Zona sul — ≈ 40–50 min de carro/táxi do hotel. Abre todos os dias: seg a sex das 9h às 17h (entrada até 16h), fim de semana das 9h às 18h. Ingresso necessário.'
     },
-    'att-cantareira-pedra-grande': {
-      name: 'Parque Estadual da Cantareira — Núcleo Pedra Grande',
-      category: 'Parque estadual e trilha',
-      address: 'Rua do Horto, 1799, Horto Florestal (acesso pelo portão 5), zona norte',
-      lat: -23.4620, lon: -46.6367,
-      desc: 'Trilha em floresta até o mirante da Pedra Grande, com vista da mancha urbana. O acesso é pelo portão 5 do Horto Florestal (Rua do Horto, 931/1799). O circuito leva algumas horas e exige fôlego.',
-      photo: IMG.cantareira, marker: 'attraction', status: 'suggested',
-      note: 'ATENÇÃO: o Núcleo Pedra Grande abre de quarta a domingo e feriados, das 8h às 17h (Urbia Parques). O dia 29/12/2026 é TERÇA — muito provavelmente estará FECHADO. Só vale como opção se o horário mudar; confirmar antes. Requer deslocamento de carro/táxi (zona norte) e ingresso.'
+    'att-zoo-sp': {
+      name: 'Zoológico de São Paulo',
+      category: 'Zoológico (opcional, perto do Jardim Botânico)',
+      address: 'Av. Miguel Estéfano, 4241, Água Funda (ao lado do Jardim Botânico)',
+      lat: -23.6526887, lon: -46.6163908,
+      desc: 'Um dos maiores zoológicos do Brasil, a poucos minutos do Jardim Botânico — opção "ao redor" se o grupo quiser esticar o dia na zona sul.',
+      photo: null, marker: 'attraction', status: 'optional',
+      website: 'https://zoologico.com.br/',
+      note: 'Opcional — ingresso à parte. Confirmar horário e preços no site oficial (zoologico.com.br) para 29/12.'
     },
     'att-museu-ipiranga': {
-      name: 'Museu do Ipiranga (Museu Paulista)',
-      category: 'Museu histórico',
-      address: 'Parque da Independência, s/n, Ipiranga',
+      name: 'Museu do Ipiranga + Parque da Independência',
+      category: 'Museu histórico e parque',
+      address: 'Parque da Independência, s/n (Av. Nazaré), Ipiranga',
       lat: -23.5855814, lon: -46.6097157,
-      desc: 'Reaberto em 2022 após restauração, com a grande exposição histórica de São Paulo e o jardim francês do Parque da Independência ao redor.',
+      desc: 'O museu reaberto em 2022 após restauração, com a grande exposição histórica de São Paulo, e os jardins do Parque da Independência ao redor — caminhada entre o Monumento à Independência e o casarão. Museu e parque são a mesma visita, no mesmo lugar.',
       photo: IMG.parque_independencia, marker: 'attraction', status: 'suggested',
-      note: 'Confirmar ingressos e horários de dezembro (museu.usp.br).'
-    },
-    'att-parque-independencia': {
-      name: 'Parque da Independência',
-      category: 'Parque e monumento',
-      address: 'Av. Nazaré, s/n, Ipiranga',
-      lat: -23.5806808, lon: -46.6093113,
-      desc: 'Jardins ao redor do Museu do Ipiranga, com o Monumento à Independência e o museu ao centro. Caminhada leve que acompanha a visita ao Museu do Ipiranga.',
-      photo: IMG.parque_independencia, marker: 'attraction', status: 'suggested'
+      website: 'https://museu.usp.br/',
+      note: 'Confirmar ingressos e horários de dezembro (museu.usp.br). Jardins do parque: entrada gratuita.'
     },
     'att-passeio-consolacao': {
       name: 'Caminhada pela Consolação e Rua Augusta',
@@ -382,23 +387,6 @@
       website: 'http://www.cantinaepizzariapiolin.com.br/',
       hours: 'Fechada pela manhã; almoço a partir de 12h. Verificar 27/12 (domingo).',
       photo: null, ph: 'ph-terra'
-    },
-    'rest-z-deli': {
-      name: 'Z Deli Sandwich Shop',
-      cuisine: 'Sanduíches e hambúrgueres artesanais',
-      price: '$$', priceRange: '≈ R$ 50–90 por pessoa (estimativa, 2025)',
-      address: 'ATENÇÃO: não fica mais na Rua Augusta. Unidades atuais: Rua Francisco Leitão, 16 (Pinheiros) e Rua Fernão Dias, 179 (Pinheiros)',
-      neighborhood: 'Pinheiros',
-      lat: null, lon: null,
-      days: ['d2'],
-      fit: {
-        d2: 'AVISO: a unidade original da Rua Augusta fechou. A Z Deli hoje opera em Pinheiros, longe do roteiro do dia 27 — só vale se estiverem circulando por lá. Não recomendamos atravessar a cidade só para comer.'
-      },
-      desc: 'Deli artesianal que fez fama com sanduíches e burgers americanos. Movida da Augusta para Pinheiros — mantivemos aqui só para registrar a mudança.',
-      website: 'https://www.zdeli.com.br/',
-      hours: 'Verificar no site oficial.',
-      unmapped: true,
-      photo: null, ph: 'ph-sand'
     },
     'rest-baianeira': {
       name: 'A Baianeira (MASP)',
@@ -619,11 +607,11 @@
       neighborhood: 'Ipiranga (≈ 1 km do museu)',
       lat: null, lon: null, unmapped: true,
       days: ['d4'],
-      option: 'd',
+      option: 'c',
       fit: {
         d4: 'A opção mais estruturada perto do Museu do Ipiranga, na própria Rua Costa Aguiar. Endereço verificado; posição no mapa a confirmar no GPS.'
       },
-      desc: 'Cantina italiana do Grupo Sala Vip com massas frescas e ambiente amplo — boa para um almoço de despedida do dia 29.',
+      desc: 'Cantina italiana do Grupo Sala Vip com massas frescas e ambiente amplo — boa para um almoço do dia 29.',
       website: 'https://nicopastabasta.com.br/',
       hours: 'Confirmar horário de 29/12 (terça).',
       photo: null, ph: 'ph-terra'
@@ -636,7 +624,7 @@
       neighborhood: 'Ipiranga (≈ 900 m do museu)',
       lat: null, lon: null, unmapped: true,
       days: ['d4'],
-      option: 'd',
+      option: 'c',
       fit: {
         d4: 'Comida brasileira com clima de quintal na Rua Costa Aguiar, no caminho entre o museu e o bairro. Endereço verificado; posição no mapa a confirmar no GPS.'
       },
@@ -653,7 +641,7 @@
       neighborhood: 'Ipiranga',
       lat: -23.5896, lon: -46.6051,
       days: ['d4'],
-      option: 'd',
+      option: 'c',
       fit: {
         d4: 'Opção diferente e acolhedora no Ipiranga, a poucos minutos do museu — curry, dhal e pratos veganos.'
       },
@@ -669,36 +657,56 @@
     {
       id: 'd1', dow: 'Sábado', dateLabel: '26 de dezembro de 2026',
       title: 'Chegada e primeiros passeios',
-      intro: 'Dia de chegada: nada apressado. Depois de deixar as malas, o plano é tomar contato com o bairro — praça, parque e um bom almoço perto do hotel. A tarde fica em aberto: museu ou shopping, o que o grupo preferir.',
+      intro: 'Dia de chegada: como a Bia só pousa às 10h30, hoje começamos mais tarde (nos outros dias o encontro é às 9h30). Almoço com o pai perto do hotel, contato com o bairro e um fim de tarde leve entre o Museu do Futebol e o Pátio Higienópolis — com flexibilidade para encurtar se o cansaço da viagem bater.',
+      schedule: [
+        { time: '10h30', label: 'Chegada de Bia em São Paulo ✈️', kind: 'confirmed' },
+        { time: '11h00', label: 'Transfer para o hotel (Rua Martinho Prado, 173) e check-in', kind: 'main' },
+        { time: '12h30', label: 'Almoço com o pai perto do hotel — decidimos o lugar na hora 🍽️', kind: 'family' },
+        { time: '14h30', label: 'Praça Roosevelt + Parque Augusta, a pé', kind: 'main' },
+        { time: '16h30', label: 'Museu do Futebol (Pacaembu)', kind: 'main' },
+        { time: '18h00', label: 'Shopping Pátio Higienópolis — passeio e compras', kind: 'main' },
+        { time: '19h30', label: 'Jantar: no Pátio Higienópolis ou perto do hotel', kind: 'food' }
+      ],
       logistics: [
         'Bia chega a São Paulo às 10h30.',
         'Transfer para o hotel na Rua Martinho Prado, 173, Consolação.',
-        'Almoço com o pai perto do hotel — sem restaurante escolhido antecipadamente, decidimos na hora.'
+        'Almoço com o pai perto do hotel — compromisso de família confirmado, decidimos o restaurante na hora.'
       ],
-      sequence: ['att-hotel', 'att-praca-roosevelt', 'att-parque-augusta'],
-      attractions: ['att-praca-roosevelt', 'att-parque-augusta'],
-      alternatives: ['att-museu-futebol', 'att-patio-higienopolis'],
+      sequence: ['att-hotel', 'att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
+      attractions: ['att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
+      alternatives: [],
       restaurants: ['rest-forno', 'rest-estadao', 'rest-sukiya', 'rest-jardim-napoli', 'rest-esther-rooftop'],
       extraRestaurants: [
-        'No Pátio Higienópolis há várias cafeterias e restaurantes em um só lugar — contamos com eles para um jantar prático se a tarde terminar no shopping. (Estabelecimentos específicos a confirmar na hora.)'
+        'No Pátio Higienópolis há várias cafeterias e restaurantes em um só lugar — contamos com eles para o jantar do dia 26 se a tarde terminar lá. (Estabelecimentos específicos a confirmar na hora.)'
       ],
       notice: {
         type: 'terra',
         icon: '🧳',
-        html: '<strong>Tarde flexível:</strong> Museu do Futebol e Shopping Pátio Higienópolis são <em>planos alternativos</em> de tarde — não precisamos fazer os dois (nem nenhum). O dia 26 é de chegada: se o grupo só quiser descansar no hotel e jantar perto, perfeito.'
+        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se o grupo preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai é compromisso confirmado.</strong>'
       }
     },
     {
       id: 'd2', dow: 'Domingo', dateLabel: '27 de dezembro de 2026',
       title: 'Avenida Paulista: arte, cultura e sabores',
-      intro: 'Domingo na Paulista é um espetáculo à parte: a avenida fecha para carros e vira um calçadão de gente, música e comida de rua. Os museus e centros culturais são todos opcionais — cada um escolhe o que quer ver. À noite, pizza em casa com a família.',
+      intro: 'Encontro às 9h30. Domingo na Paulista é um espetáculo à parte: a avenida fecha para carros e vira um calçadão de gente, música e comida de rua. Museus e centros culturais são opcionais — cada um escolhe o que quer ver. À noite, pizza em casa com a família.',
+      schedule: [
+        { time: '9h30', label: 'Encontro no hotel e saída a pé para a Paulista', kind: 'confirmed' },
+        { time: '10h00', label: 'Parque Trianon', kind: 'main' },
+        { time: '10h45', label: 'MASP', kind: 'main' },
+        { time: '12h30', label: 'Lanche da tarde no Domingo Aberto: milho, pastel, esfiha, shawarma + cafés da Paulista 🍽️', kind: 'food' },
+        { time: '14h00', label: 'Cidade Matarazzo', kind: 'main' },
+        { time: '15h30', label: 'Casa das Rosas', kind: 'main' },
+        { time: '16h30', label: 'Sesc Avenida Paulista, Itaú Cultural ou Japan House — a depender da vontade', kind: 'optional' },
+        { time: '18h30', label: 'Volta ao hotel para descansar', kind: 'main' },
+        { time: '19h30', label: 'Pizza na minha casa, com a minha família 🍕', kind: 'family' }
+      ],
       logistics: [
         'Noite: pizza na minha casa, com a minha família. Compromisso de família confirmado — fora das sugestões de restaurante.'
       ],
       sequence: ['att-trianon', 'att-masp', 'att-cidade-matarazzo', 'att-casa-das-rosas', 'att-japan-house', 'att-itau-cultural', 'att-sesc-paulista', 'att-street-food-paulista'],
       attractions: ['att-trianon', 'att-masp', 'att-cidade-matarazzo', 'att-casa-das-rosas', 'att-japan-house', 'att-itau-cultural', 'att-sesc-paulista', 'att-street-food-paulista'],
       alternatives: [],
-      restaurants: ['rest-piolin', 'rest-aizome', 'rest-riviera', 'rest-bella-paulista', 'rest-baianeira', 'rest-z-deli'],
+      restaurants: ['rest-piolin', 'rest-aizome', 'rest-riviera', 'rest-bella-paulista', 'rest-baianeira'],
       extraRestaurants: [
         'Comida de rua e cafés ao longo da própria avenida: pastel, milho, esfiha, shawarma e café — a escolha exata depende do que estiver funcionando no domingo.'
       ],
@@ -711,11 +719,22 @@
     {
       id: 'd3', dow: 'Segunda', dateLabel: '28 de dezembro de 2026',
       title: 'Centro histórico, arquitetura e Liberdade',
-      intro: 'O dia mais "paulistano" do roteiro: o centro velho a pé, na sequência geográfica, terminando na Liberdade para o jantar. Não é preciso comer em todos os lugares da lista — escolher entre almoço completo, lanches rápidos ou várias paradas pequenas.',
+      intro: 'Encontro às 9h30. O dia mais "paulistano" do roteiro: o centro velho a pé, na sequência geográfica, terminando na Liberdade para o jantar. Não é preciso comer em todos os lugares da lista — escolher entre almoço completo, lanches rápidos ou várias paradas pequenas.',
+      schedule: [
+        { time: '9h30', label: 'Encontro no hotel; deslocamento até o centro (metrô ou táxi)', kind: 'confirmed' },
+        { time: '10h00', label: 'Edifício Copan', kind: 'main' },
+        { time: '10h45', label: 'Galeria do Rock', kind: 'main' },
+        { time: '11h15', label: 'Passar pelo Farol Santander — só o exterior (fechado às segundas)', kind: 'optional' },
+        { time: '11h45', label: 'Mosteiro de São Bento', kind: 'main' },
+        { time: '12h30', label: 'Almoço no Mercado Municipal 🍽️', kind: 'food' },
+        { time: '14h30', label: 'Catedral da Sé', kind: 'main' },
+        { time: '16h00', label: 'Liberdade: passeio, lanches e compras', kind: 'main' },
+        { time: '19h00', label: 'Jantar na Liberdade (Porque Sim, Tanka ou afins)', kind: 'food' }
+      ],
       logistics: [],
-      sequence: ['att-copan', 'att-galeria-rock', 'att-mercado-municipal', 'att-mosteiro-sao-bento', 'att-catedral-se', 'att-liberdade'],
-      attractions: ['att-copan', 'att-galeria-rock', 'att-mercado-municipal', 'att-mosteiro-sao-bento', 'att-catedral-se', 'att-liberdade'],
-      alternatives: ['att-farol-santander'],
+      sequence: ['att-copan', 'att-galeria-rock', 'att-farol-santander', 'att-mercado-municipal', 'att-mosteiro-sao-bento', 'att-catedral-se', 'att-liberdade'],
+      attractions: ['att-copan', 'att-galeria-rock', 'att-farol-santander', 'att-mercado-municipal', 'att-mosteiro-sao-bento', 'att-catedral-se', 'att-liberdade'],
+      alternatives: [],
       restaurants: ['rest-estadao', 'rest-mancini', 'rest-dona-onca', 'rest-ponto-chic', 'rest-casa-godinho', 'rest-porque-sim', 'rest-kazu', 'rest-tanka'],
       extraRestaurants: [
         'O próprio Mercado Municipal é um destino de almoço: sanduíche de mortadela no balcão do Hocca ou pastel de bacalhau contam como refeição completa.'
@@ -729,50 +748,57 @@
     {
       id: 'd4', dow: 'Terça', dateLabel: '29 de dezembro de 2026',
       title: 'Um respiro verde em São Paulo',
-      intro: 'Quatro saídas bem diferentes — o grupo escolhe UMA como plano principal do dia (ou divide em duplas/trios e se encontra depois). Todas exigem deslocamento; nenhuma precisa virar maratona.',
+      intro: 'Encontro às 9h30. Três saídas bem diferentes — o grupo escolhe UMA como plano principal do dia (ou divide em duplas/trios e se encontra depois). Todas exigem deslocamento; nenhuma precisa virar maratona.',
+      schedule: [
+        { time: '9h30', label: 'Encontro no hotel e saída para o passeio escolhido', kind: 'confirmed' },
+        { time: '10h30', label: 'Chegada ao parque e início da visita', kind: 'main' },
+        { time: '12h30', label: 'Almoço dentro ou perto do parque 🍽️', kind: 'food' },
+        { time: '15h30', label: 'Volta para a região do hotel — fim de tarde livre', kind: 'main' }
+      ],
       logistics: [],
       isOutingChoice: true,
-      outings: ['out-a', 'out-b', 'out-c', 'out-d'],
+      outings: ['out-ibirapuera', 'out-jardim-botanico', 'out-ipiranga'],
       sequence: [],
-      attractions: ['att-ibirapuera', 'att-mac-usp', 'att-jardim-botanico', 'att-cantareira-pedra-grande', 'att-museu-ipiranga', 'att-parque-independencia'],
+      attractions: ['att-ibirapuera', 'att-mac-usp', 'att-jardim-botanico', 'att-zoo-sp', 'att-museu-ipiranga'],
       alternatives: [],
       restaurants: ['rest-vista-cafe', 'rest-bromelia', 'rest-nico-pasta', 'rest-seu-quintal', 'rest-curry-natural'],
       extraRestaurants: [
-        'Opção C (Cantareira): não recomendamos restaurantes específicos sem verificação — a entrada do Núcleo Pedra Grande é em área residencial da zona norte. Plano seguro: comer na volta, em direção ao centro ou à Consolação.'
+        'No dia do Jardim Botânico, o Zoológico de São Paulo fica ao lado (Av. Miguel Estéfano, 4241) — uma opção "ao redor" para esticar o dia, com ingresso à parte.'
       ],
       outingsDetail: [
         {
-          id: 'out-a', label: 'A', name: 'Parque Ibirapuera + MAC USP',
-          desc: 'Caminhada pelo parque (lagos, jardins e arquitetura de Niemeyer) e visita ao MAC USP se as exposições estiverem boas. O pavilhão da Bienal só entra no plano se houver exposição confirmada para 29/12/2026 — ainda não está.',
+          id: 'out-ibirapuera', label: 'A', name: 'Parque Ibirapuera + MAC USP',
+          desc: 'Caminhada pelo parque (lagos, jardins e arquitetura de Niemeyer) e visita ao MAC USP se as exposições estiverem boas. ATENÇÃO sobre a Bienal: a 36ª edição termina em 11/01/2026 — em dezembro de 2026 NÃO deve haver Bienal no pavilhão (a próxima, a 37ª, é só em 2027). Verificar a programação de exposições do pavilhão antes de contar com ela.',
           transport: '≈ 20–30 min de carro/táxi do hotel ou metrô até o portão.'
         },
         {
-          id: 'out-b', label: 'B', name: 'Jardim Botânico de São Paulo',
-          desc: 'Jardins, lagos e mata preservada — a saída mais tranquila e contemplativa das quatro.',
-          transport: 'Zona sul: ≈ 40–50 min de carro/táxi do hotel. Ingresso necessário.'
+          id: 'out-jardim-botanico', label: 'B', name: 'Jardim Botânico (+ arredores)',
+          desc: 'Jardins, lagos e mata preservada — a saída mais tranquila e contemplativa. Ao redor: o Zoológico de São Paulo fica ao lado (ingresso à parte) e o Parque do Estado fica na mesma avenida.',
+          transport: 'Zona sul: ≈ 40–50 min de carro/táxi do hotel. Ingresso necessário (abre seg–sex das 9h às 17h).'
         },
         {
-          id: 'out-c', label: 'C', name: 'Parque Estadual da Cantareira — Núcleo Pedra Grande',
-          desc: 'A mais aventureira: trilha em floresta até o mirante da Pedra Grande. Exige fôlego (horas de caminhada) e transporte até a zona norte, com ingresso.',
-          transport: 'Zona norte: ≈ 40–50 min de carro/táxi.',
-          warning: 'O Núcleo Pedra Grande abre de quarta a domingo, das 8h às 17h (Urbia Parques). 29/12/2026 é TERÇA — o parque muito provavelmente estará fechado. Confirmar antes de considerar esta opção; se estiver fechado, escolher outra.'
-        },
-        {
-          id: 'out-d', label: 'D', name: 'Museu do Ipiranga + Parque da Independência',
-          desc: 'A alternativa de história e arquitetura: a grande exposição do museu reaberto e a caminhada pelos jardins.',
+          id: 'out-ipiranga', label: 'C', name: 'Museu do Ipiranga + Parque da Independência',
+          desc: 'A opção de história e arquitetura: a grande exposição do museu reaberto e a caminhada pelos jardins do Parque da Independência, tudo no mesmo lugar.',
           transport: '≈ 25–35 min de carro/táxi do hotel; metrô até Alto do Ipiranga + caminhada.'
         }
       ],
       notice: {
         type: 'green',
         icon: '🌳',
-        html: '<strong>Como funciona o dia 29:</strong> são quatro planos <em>mutuamente exclusivos</em>. Vote no que preferem e o resumo coletivo mostra o favorito — mas a decisão final é do grupo, no dia.'
+        html: '<strong>Como funciona o dia 29:</strong> são três planos <em>mutuamente exclusivos</em>. Vote no que preferem e o resumo coletivo mostra o favorito — mas a decisão final é do grupo, no dia. <strong>A ideia da Serra da Cantareira (Pedra Grande) ficou de fora:</strong> o núcleo abre de quarta a domingo e o dia 29/12 é terça — além da trilha ser longa, o parque não abre.' 
       }
     },
     {
       id: 'd5', dow: 'Quarta', dateLabel: '30 de dezembro de 2026',
       title: 'Últimos momentos em São Paulo',
-      intro: 'Manhã leve: café da manhã sem pressa, uma última caminhada pela Consolação e pela Rua Augusta, lembrancinhas de última hora e mala pronta. Sem excursões longas — o relógio manda.',
+      intro: 'Encontro às 9h30. Manhã leve: café da manhã sem pressa, uma última caminhada pela Consolação e pela Rua Augusta, lembrancinhas de última hora e mala pronta. Sem excursões longas — o relógio manda.',
+      schedule: [
+        { time: '9h30', label: 'Encontro; café da manhã tranquilo (Bella Paulista ou padaria por perto) ☕', kind: 'confirmed' },
+        { time: '10h30', label: 'Caminhada pela Consolação e Rua Augusta — lembrancinhas', kind: 'main' },
+        { time: '11h45', label: 'Volta ao hotel: malas e check-out', kind: 'main' },
+        { time: '12h30', label: 'Saída para o aeroporto 🚗', kind: 'confirmed' },
+        { time: '15h50', label: 'Voo de volta para Vitória ✈️', kind: 'confirmed' }
+      ],
       logistics: [
         'Voo de volta para Vitória às 15h50 (aeroporto a confirmar).',
         'Sair do hotel por volta das 12h30–13h00, dependendo do aeroporto e do trânsito.'

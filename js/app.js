@@ -107,6 +107,21 @@
 
   /* ---------------- Cartões ---------------- */
 
+  /** Link de busca no Google Maps a partir do nome + endereço */
+  function mapsUrl(item) {
+    const q = [item.name, item.address].filter(Boolean).join(', ');
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  }
+
+  /** Links externos dos cartões de atração: Google Maps sempre; site oficial quando existir */
+  function externalLinksHtml(a) {
+    const links = ['<a class="card-link" href="' + esc(mapsUrl(a)) + '" target="_blank" rel="noopener">📍 Google Maps ↗</a>'];
+    if (a.website) {
+      links.push('<a class="card-link" href="' + esc(a.website) + '" target="_blank" rel="noopener">Site oficial ↗</a>');
+    }
+    return '<div class="card-links">' + links.join('') + '</div>';
+  }
+
   function photoHtml(item, isRest) {
     if (item.photo) return '<img src="' + esc(item.photo) + '" alt="' + esc(item.name) + '" loading="lazy">';
     if (isRest) {
@@ -168,6 +183,7 @@
       '<p class="card-desc">' + esc(desc) + '</p>' +
       (a.hours ? '<div class="card-meta"><span class="hours-status"><span class="dot-status" aria-hidden="true"></span>' + esc(a.hours) + '</span></div>' : '') +
       (a.note ? '<div class="card-note">' + esc(a.note) + '</div>' : '') +
+      externalLinksHtml(a) +
       orgButtons(id) +
       feedbackHtml(id) +
       '</div></article>';
@@ -215,6 +231,24 @@
 
   /* ---------------- Render dos dias ---------------- */
 
+  const SCHEDULE_LEGEND = { confirmed: 'Confirmado', family: 'Família', food: 'Refeição', main: 'Passeio', optional: 'Opcional' };
+
+  function scheduleHtml(day) {
+    const items = day.schedule || [];
+    if (!items.length) return '';
+    const rows = items.map((s) =>
+      '<li class="sch sch-' + esc(s.kind || 'main') + '">' +
+      '<span class="sch-time">' + esc(s.time) + '</span>' +
+      '<span class="sch-label">' + esc(s.label) + '</span>' +
+      (s.kind && SCHEDULE_LEGEND[s.kind] && s.kind !== 'main' ? '<span class="sch-tag">' + SCHEDULE_LEGEND[s.kind] + '</span>' : '') +
+      '</li>').join('');
+    return '<div class="schedule">' +
+      '<h3 class="schedule-title">🕐 Roteiro do dia, com horários</h3>' +
+      '<ol class="schedule-list">' + rows + '</ol>' +
+      '<div class="schedule-note">Encontro às 9h30 todos os dias — exceto no sábado 26, quando começamos após a chegada da Bia. Horários são o plano, não um relógio: ajustamos no dia.</div>' +
+      '</div>';
+  }
+
   function renderDaySection(day) {
     const sec = document.createElement('section');
     sec.className = 'day-section';
@@ -231,12 +265,13 @@
     if (day.notice) {
       html += '<div class="notice notice-' + (day.notice.type === 'green' ? 'green' : 'terra') + '"><span class="icon" aria-hidden="true">' + day.notice.icon + '</span><div>' + day.notice.html + '</div></div>';
     }
+    html += scheduleHtml(day);
 
     html += '<div class="day-grid"><div class="items-col">';
 
     // Passeios do dia 29 (mutuamente exclusivos)
     if (day.isOutingChoice) {
-      html += '<h3 class="sub-block-title">Escolham UMA saída principal <span class="count">4 opções — vote na sua preferida</span></h3>';
+      html += '<h3 class="sub-block-title">Escolham UMA saída principal <span class="count">' + day.outingsDetail.length + ' opções — vote na sua preferida</span></h3>';
       const finalOuting = (Store.getOrganizerState().finalOuting);
       if (organizer) {
         html += '<div class="org-tools"><strong>Organizador:</strong> definir a saída final de 29/12 — ' +
@@ -258,6 +293,7 @@
           '<h3>' + esc(override || o.name) + '</h3>' +
           '<p class="card-desc">' + esc(o.desc) + '</p>' +
           '<div class="card-meta"><span>🚗 ' + esc(o.transport) + '</span></div>' +
+          '<div class="card-links"><a class="card-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.name + ', São Paulo') + '" target="_blank" rel="noopener">📍 Google Maps ↗</a></div>' +
           (o.warning ? '<div class="rest-note-closed">⚠️ ' + esc(o.warning) + '</div>' : '') +
           orgButtons(o.id) + feedbackHtml(o.id) +
           '</div></article>';
@@ -266,7 +302,7 @@
 
     // Atrações em sequência
     if (day.attractions && day.attractions.length) {
-      html += '<h3 class="sub-block-title">Passeios sugeridos <span class="count">' + day.attractions.length + ' opções — sem obrigação de fazer tudo</span></h3>';
+      html += '<h3 class="sub-block-title">Atrações do dia, nesta ordem <span class="count">' + day.attractions.length + ' paradas — com flexibilidade para encurtar</span></h3>';
       day.attractions.forEach((id, i) => {
         const seqIdx = day.sequence ? day.sequence.indexOf(id) : -1;
         const seq = seqIdx >= 0 ? seqIdx + 1 : null;
