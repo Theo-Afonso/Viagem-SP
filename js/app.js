@@ -311,7 +311,12 @@
       });
     }
 
-    html += '</div><div class="day-map-col"><div class="map-card no-print">' +
+    html += '</div><div class="day-map-col" data-map-col="' + day.id + '">' +
+      '<button type="button" class="map-rail no-print" data-rail="' + day.id + '" aria-expanded="false" ' +
+      'aria-label="Abrir o mapa do dia (' + esc(day.dow + ', ' + day.dateLabel) + ')" title="Abrir o mapa do dia">' +
+      '<span class="rail-icon" aria-hidden="true">🗺️</span>' +
+      '<span class="rail-text">Mapa do dia</span></button>' +
+      '<div class="map-card no-print">' +
       '<div class="map-toolbar"><strong style="font-size:.9rem">Mapa do dia</strong>' +
       '<div class="map-filters" role="group" aria-label="Filtrar marcadores">' +
       ['all', 'attractions', 'restaurants'].map((f) =>
@@ -368,14 +373,56 @@
     $$('.day-section').forEach((s) => s.classList.toggle('active', s.id === 'day-' + dayId));
     const mapEl = document.getElementById('map-' + dayId);
     const holder = mapEl && mapEl.closest('.map-card');
-    const isMobile = window.matchMedia('(max-width: 999px)').matches;
-    if (mapEl && holder) {
-      holder.style.display = (isMobile && !(opts && opts.showMap)) ? 'none' : '';
-      if (!isMobile || (opts && opts.showMap)) {
-        window.SPMaps.renderDay(dayId, mapEl);
-        if (opts && opts.scroll) holder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+    if (!mapEl || !holder) return;
+    // Desktop: o mapa abre sob demanda, pelo painel lateral (hover/click no trilho).
+    if (!window.matchMedia('(max-width: 999px)').matches) return;
+    // Mobile: mapa fica oculto até o botão "Ver mapa do dia"
+    holder.style.display = (opts && opts.showMap) ? '' : 'none';
+    if (opts && opts.showMap) {
+      window.SPMaps.renderDay(dayId, mapEl);
+      if (opts.scroll) holder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  }
+
+  /* ---------- Painel do mapa (desktop): trilho retrátil ---------- */
+
+  const DESKTOP_MQ = window.matchMedia('(min-width: 1000px)');
+
+  function railColOf(dayId) { return document.querySelector('[data-map-col="' + dayId + '"]'); }
+
+  function expandMap(dayId, on) {
+    const col = railColOf(dayId);
+    if (!col) return;
+    col.classList.toggle('expanded', !!on);
+    const rail = $('.map-rail', col);
+    if (rail) rail.setAttribute('aria-expanded', String(!!on));
+    if (on) {
+      // Lazy: inicializa o mapa só na primeira expansão; depois, só ajusta o tamanho
+      const el = document.getElementById('map-' + dayId);
+      if (el && !window.SPMaps.isRendered(dayId)) window.SPMaps.renderDay(dayId, el);
+      setTimeout(() => window.SPMaps.invalidate(dayId), 300); // após a transição CSS
+    }
+  }
+
+  function wireMapRail() {
+    // Hover abre; ao sair, recolhe após uma pequena pausa
+    document.addEventListener('mouseover', (e) => {
+      if (!DESKTOP_MQ.matches) return;
+      const col = e.target.closest('[data-map-col]');
+      if (col && !col.classList.contains('expanded')) {
+        clearTimeout(col._collapseT);
+        expandMap(col.dataset.mapCol, true);
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (!DESKTOP_MQ.matches) return;
+      const col = e.target.closest('[data-map-col]');
+      if (!col || col.contains(e.relatedTarget) || col.dataset.pinned === '1') return;
+      clearTimeout(col._collapseT);
+      col._collapseT = setTimeout(() => {
+        if (col.dataset.pinned !== '1' && !col.matches(':hover')) expandMap(col.dataset.mapCol, false);
+      }, 380);
+    });
   }
 
   function renderGeneralComments() {
@@ -555,6 +602,8 @@
   /* ---------------- Eventos globais ---------------- */
 
   function wireGlobal() {
+    wireMapRail();
+
     // Navegação de dias
     $('#day-nav').addEventListener('click', (e) => {
       const t = e.target.closest('.day-tab');
@@ -571,6 +620,20 @@
 
     // Filtros de mapa
     document.addEventListener('click', (e) => {
+      // Trilho do mapa (desktop): clique fixa o painel aberto; clicar de novo solta
+      const rail = e.target.closest('[data-rail]');
+      if (rail) {
+        const col = rail.closest('[data-map-col]');
+        if (!col) return;
+        if (col.dataset.pinned === '1') {
+          col.dataset.pinned = '0';
+          expandMap(rail.dataset.rail, false);
+        } else {
+          col.dataset.pinned = '1';
+          expandMap(rail.dataset.rail, true);
+        }
+        return;
+      }
       const f = e.target.closest('[data-map-filter]');
       if (f) {
         const dayId = f.dataset.mapDay;

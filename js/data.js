@@ -844,6 +844,18 @@
   const RESTAURANT_LIST = Object.keys(RESTAURANTS).map(id => Object.assign({ id }, RESTAURANTS[id]));
   const ATTRACTION_LIST = Object.keys(ATTRACTIONS).map(id => Object.assign({ id }, ATTRACTIONS[id]));
 
+  // Caixa que envolve todos os pontos mapeados (com folga) — usada para
+  // limitar a navegação do mapa à área coberta pelos tiles locais (tiles/).
+  const MAP_BOUNDS = (() => {
+    let s = 90, n = -90, w = 180, e = -180;
+    DAYS.forEach(d => dayMarkers(d.id).forEach(m => {
+      s = Math.min(s, m.lat); n = Math.max(n, m.lat);
+      w = Math.min(w, m.lon); e = Math.max(e, m.lon);
+    }));
+    const pad = 0.015;
+    return { south: s - pad, west: w - pad, north: n + pad, east: e + pad };
+  })();
+
   window.SPData = {
     trip: {
       title: 'São Paulo, em família',
@@ -861,6 +873,7 @@
     restaurants: RESTAURANTS,
     restaurantsList: RESTAURANT_LIST,
     dayMarkers: dayMarkers,
+    mapBounds: MAP_BOUNDS,
 
     /** Nome amigável de qualquer item (para exportação e resumos) */
     itemName(id) {

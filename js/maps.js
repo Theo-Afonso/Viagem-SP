@@ -1,6 +1,9 @@
 /* ============================================================
-   maps.js — Mapas interativos por dia (Leaflet + OpenStreetMap)
+   maps.js — Mapas interativos por dia (Leaflet + tiles locais)
    - Cada dia tem seu próprio mapa, com apenas os locais do dia.
+   - Tiles raster servidos do PRÓPRIO site (pasta tiles/, zoom
+     13–16, gerada por tools/fetch-tiles.sh) — NENHUM request a
+     servidor de mapas externo. Dados © OpenStreetMap contributors.
    - Marcadores distintos: atração (numerada), alternativa,
      restaurante e hotel.
    - Filtros: Atrações / Restaurantes / Tudo.
@@ -13,6 +16,7 @@
   'use strict';
 
   const MAP_FILTERS = { all: 'Tudo', attractions: 'Atrações', restaurants: 'Restaurantes' };
+  const MAX_ZOOM = 16; // zoom máximo coberto pelos tiles locais
 
   const state = {}; // dayId -> { map, layerGroups, filter, markers }
 
@@ -82,12 +86,23 @@
     if (state[dayId]) return state[dayId];
     const map = L.map(el, {
       scrollWheelZoom: false,
-      tap: true
+      tap: true,
+      minZoom: 13,
+      maxZoom: MAX_ZOOM
     });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    // Tiles locais: servidos junto com o site, sem request externo
+    L.tileLayer('tiles/{z}/{x}/{y}.png', {
+      minZoom: 13,
+      maxZoom: MAX_ZOOM,
+      maxNativeZoom: MAX_ZOOM,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
+    // Mantém a navegação dentro da área coberta pelos tiles locais
+    const b = window.SPData && window.SPData.mapBounds;
+    if (b) {
+      map.setMaxBounds(L.latLngBounds([b.south, b.west], [b.north, b.east]));
+      map.options.maxBoundsViscosity = 0.9;
+    }
     state[dayId] = {
       map,
       group: L.layerGroup().addTo(map),
@@ -141,5 +156,18 @@
     });
   }
 
-  window.SPMaps = { renderDay, setFilter, FILTER_LABELS: MAP_FILTERS, refreshOpenPopups };
+  /** Recalcula o tamanho do mapa (ex.: painel que expandiu/recolheu) */
+  function invalidate(dayId) {
+    const st = state[dayId];
+    if (!st) return;
+    st.map.invalidateSize();
+  }
+
+  /** Indica se o mapa do dia já foi inicializado (lazy) */
+  function isRendered(dayId) {
+    const el = document.getElementById('map-' + dayId);
+    return !!(el && el._leaflet_id && state[dayId]);
+  }
+
+  window.SPMaps = { renderDay, setFilter, FILTER_LABELS: MAP_FILTERS, refreshOpenPopups, invalidate, isRendered };
 })();

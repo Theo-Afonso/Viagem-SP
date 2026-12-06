@@ -16,9 +16,19 @@ js/storage.js               Provider local (localStorage) — modo demonstraçã
 js/supabase-provider.js     Provider compartilhado (Supabase) — votação entre dispositivos
 js/maps.js                  Mapas Leaflet por dia (marcadores, legenda, filtros)
 js/app.js                   Interface, feedback, comentários, resultados, organizador, exportação
+tiles/                      Tiles raster locais (zoom 13–16) — o mapa NÃO consulta servidor externo
+tools/fetch-tiles.sh        Script do download único dos tiles (rodar só se a área mudar)
 supabase/schema.sql         Tabelas + Row Level Security + função protegida do organizador
 .github/workflows/deploy.yml  Deploy automático para GitHub Pages
 ```
+
+### Tiles do mapa (offline)
+
+O mapa usa tiles pré-baixados para a pasta `tiles/` (dados © OpenStreetMap contributors,
+renderizados por tile.openstreetmap.de no download único). O Leaflet carrega-os do próprio
+site e o mapa só inicializa quando o usuário abre o painel — **zero requests a servidores
+de mapa**. O zoom é limitado a 16 e a navegação à área coberta. Se os pontos do roteiro
+mudarem de área, ajuste os ranges em `tools/fetch-tiles.sh` e rode-o uma vez.
 
 ## Rodar localmente
 
