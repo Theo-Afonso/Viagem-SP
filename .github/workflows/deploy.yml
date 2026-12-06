@@ -1,0 +1,64 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate client config from repository secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          ORGANIZER_PIN_HASH: ${{ secrets.ORGANIZER_PIN_HASH }}
+        run: |
+          mkdir -p site
+          # Arquivos estáticos do site (tudo, exceto arquivos internos)
+          rsync -a --exclude 'site' --exclude '.git' --exclude '.github' \
+                --exclude 'supabase' --exclude 'scratch' --exclude '*.md' \
+                --exclude 'deployment.txt' --exclude 'prompt.txt' ./ site/
+          # config.js é gerado a partir dos secrets — nunca versionado com chaves
+          cat > site/js/config.js <<EOF
+          window.SP_CONFIG = {
+            supabaseUrl: '${SUPABASE_URL}',
+            supabaseAnonKey: '${SUPABASE_ANON_KEY}',
+            organizerPinHash: '${ORGANIZER_PIN_HASH}'
+          };
+          EOF
+          # Sem secrets configurados, mantém o modo demonstração (localStorage)
+          if [ -z "$SUPABASE_URL" ]; then
+            cat > site/js/config.js <<'EOF2'
+          window.SP_CONFIG = { supabaseUrl: '', supabaseAnonKey: '', organizerPinHash: '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab' };
+          EOF2
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

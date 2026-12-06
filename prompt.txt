@@ -1,0 +1,679 @@
+# Build a Complete Interactive São Paulo Family Travel Planner
+
+Build a fully functional, responsive web application to present and collaboratively refine a family trip to São Paulo, Brazil, from December 26 to December 30, 2026.
+
+The application should feel like a personalized digital travel guide, combining a premium travel-magazine aesthetic, a flexible daily itinerary, real interactive maps, restaurant recommendations, and anonymous collective feedback.
+
+Build the actual working application, not just a static mockup or design proposal.
+
+All interface text must be in Brazilian Portuguese (pt-BR).
+
+# 1. Project context
+
+The travelers are my girlfriend, Bia, her parents, and her sister. I am organizing the trip and will present the proposed itinerary to them.
+
+The website should let the group:
+- Explore the proposed activities and restaurants.
+- Understand where attractions and restaurants are located.
+- See separate interactive maps for each day.
+- Express anonymous preferences for attractions and restaurants.
+- Discover which options are most popular with the group.
+- Suggest changes and comments.
+- Help refine the itinerary without feeling obligated to follow a rigid schedule.
+
+There must be no distinction between individual participants. Do not implement user accounts, profiles, participant selectors, or personal voting histories.
+
+The experience must be self-explanatory and intuitive.
+
+# 2. Visual identity and design
+
+Create a sophisticated, warm, contemporary interface inspired by premium travel magazines and independent city guides.
+
+Visual direction:
+- Warm ivory or off-white background.
+- Dark charcoal typography.
+- Muted forest-green and terracotta accents.
+- Elegant serif typography for major headings and clean sans-serif typography for body text.
+- Beautiful photographs of São Paulo, architecture, parks, museums, streets, and food.
+- Generous whitespace, subtle dividers, rounded image corners, and restrained animations.
+- Clear visual hierarchy and consistent spacing.
+
+Avoid generic dashboard layouts, excessive gradients, neon colors, oversized buttons, and unnecessary decorative elements.
+
+The application should feel like a thoughtfully designed family travel guide.
+
+Make the application mobile-first, with an equally polished desktop experience.
+
+Ensure accessible contrast, keyboard navigation, accessible labels, and clear focus states. Never rely on color alone to convey information.
+
+# 3. Landing page
+
+Create a welcoming hero section.
+
+Title: "São Paulo, em família"
+
+Subtitle: "Uma viagem para explorar, comer bem e descobrir a cidade juntos."
+
+Dates: "26–30 de dezembro de 2026"
+
+Use a beautiful photograph of São Paulo, preferably showing Avenida Paulista, the skyline, or the city's architecture.
+
+Include a short introduction explaining that this is a proposed itinerary and everyone can help shape the final plan.
+
+Add a call-to-action button: "Vamos escolher nosso roteiro", which scrolls to the itinerary.
+
+Display the following trip information:
+- Arrival: December 26, 2026, at 10:30.
+- Departure: December 30, 2026, at 15:50.
+- Accommodation: Rua Martinho Prado, 173, Consolação, São Paulo, Brazil.
+
+Do not invent flight numbers, airport details, or other missing travel information.
+
+Clearly distinguish confirmed travel arrangements from suggested activities.
+
+# 4. Daily itinerary
+
+Create five daily sections with a date selector or horizontal navigation.
+
+Each day must include:
+- Date and descriptive title.
+- Short introduction.
+- Ordered list of suggested activities.
+- Attraction cards with photographs and descriptions.
+- A dedicated interactive map showing only that day's relevant locations.
+- A restaurant section with carefully selected nearby recommendations.
+- Anonymous feedback controls for attractions and restaurants.
+- Optional comments and suggestions.
+- A visual summary of collective preferences.
+
+The itinerary is flexible. Do not imply that every attraction or restaurant must be visited.
+
+## Day 1 — Saturday, December 26
+
+Title: "Chegada e primeiros passeios"
+
+Confirmed logistics:
+- Bia arrives in São Paulo at 10:30.
+- Travel to the hotel at Rua Martinho Prado, 173, Consolação.
+- Have lunch near the hotel with my father.
+
+Suggested activities:
+1. Praça Roosevelt — a lively urban square.
+2. Parque Augusta — a green space in central São Paulo.
+3. Museu do Futebol — a museum exploring football and Brazilian culture.
+4. Shopping Pátio Higienópolis — shopping, cafés, restaurants, and a relaxed alternative.
+
+Important: Museu do Futebol and Shopping Pátio Higienópolis are alternative afternoon plans, not mandatory consecutive stops.
+
+Keep the afternoon flexible because this is the arrival day.
+
+### Restaurants for Day 1
+
+Prioritize restaurants close to the hotel, Praça Roosevelt, Parque Augusta, and Shopping Pátio Higienópolis.
+
+Include these candidates:
+- Fôrno — contemporary sandwiches and comfort food, suitable for a casual meal.
+- Bar e Lanches Estadão — a classic São Paulo counter-service restaurant, famous for its pernil sandwich.
+- Sukiya Augusta — an informal, budget-friendly Japanese fast-food option.
+- Jardim de Napoli — a traditional Italian restaurant in the Higienópolis/Vila Buarque area.
+- Shopping Pátio Higienópolis restaurants — include one or two relevant options only after verifying the actual establishments and their menus.
+
+Retain the possibility of having lunch with my father near the hotel without requiring the group to choose a restaurant in advance.
+
+Potential evening plan: dinner at Shopping Pátio Higienópolis if the group chooses that activity.
+
+## Day 2 — Sunday, December 27
+
+Title: "Avenida Paulista: arte, cultura e sabores"
+
+Suggested activities:
+1. Trianon-MASP area.
+2. MASP.
+3. Cidade Matarazzo.
+4. Casa das Rosas.
+5. Japan House São Paulo.
+6. Itaú Cultural.
+7. Sesc Avenida Paulista.
+8. Street food and cafés along Avenida Paulista.
+
+Examples of food to discover include pastel, corn, esfiha, shawarma, and coffee.
+
+Cultural venues are optional. Let visitors choose which ones interest them.
+
+The Sunday street-closure schedule and venue opening hours must be verified.
+
+Evening plan:
+- Pizza at my house with my family.
+
+Present this dinner as a planned family activity, separate from the optional restaurant recommendations.
+
+### Restaurants for Day 2
+
+Prioritize restaurants near MASP, Avenida Paulista, Cidade Matarazzo, Japan House, and the surrounding streets.
+
+Include:
+- Cantina e Pizzaria Piolin — a traditional, informal option for Italian food and pizza.
+- Z Deli Sandwich Shop — a well-known choice for burgers and sandwiches.
+- A Baianeira at MASP — Brazilian cuisine, convenient if visiting the museum and if the restaurant is operating.
+- Aizomê at Japan House — a more sophisticated Japanese dining option, subject to opening hours.
+- Riviera Bar — a historic bar near the Paulista/Consolação intersection.
+- Bella Paulista — a convenient bakery and restaurant for an informal meal, snack, or late-night food.
+- A street-food option along the avenue, with the specific vendor selected according to what is operating that day.
+
+These recommendations should cover quick meals, moderately priced dining, and a more special restaurant experience.
+
+Do not suggest traveling across the city solely to visit a restaurant when a comparable option is nearby.
+
+## Day 3 — Monday, December 28
+
+Title: "Centro histórico, arquitetura e Liberdade"
+
+Suggested activities:
+1. Edifício Copan.
+2. Galeria do Rock.
+3. Mercado Municipal de São Paulo.
+4. Mosteiro de São Bento.
+5. Catedral da Sé.
+6. Bairro da Liberdade.
+
+Organize the itinerary geographically, with a reasonable walking sequence.
+
+Optional alternative:
+- Farol Santander.
+
+Important: Farol Santander is generally closed on Mondays. Clearly flag that it should be scheduled for another day if the group wants to visit it.
+
+### Restaurants for Day 3
+
+Prioritize restaurants and traditional food establishments near the Centro Histórico, Mercado Municipal, Sé, Copan, and Liberdade.
+
+Include:
+- Bar e Lanches Estadão — the classic pernil sandwich and a relatively inexpensive, informal meal.
+- Famiglia Mancini Trattoria — a well-known Italian restaurant on Rua Avanhandava, with generous portions and a more elaborate dining experience.
+- Bar da Dona Onça — Brazilian cuisine inside the Copan building.
+- Ponto Chic — a traditional São Paulo establishment known for the Bauru sandwich.
+- Casa Godinho — a historic delicatessen suitable for a quick snack or a light meal, subject to its operating hours.
+- Porque Sim, in Liberdade — casual Japanese cuisine.
+- Espaço Kazu, in Liberdade — Japanese dishes and desserts.
+- Tanka, in Liberdade — a varied Asian buffet, suitable for a group with different preferences.
+
+Do not force all these restaurants into one day. Present a curated selection and allow the group to decide whether to have a full sit-down lunch, a quick meal, or several small food stops.
+
+The Mercado Municipal itself should also be presented as a possible lunch destination.
+
+## Day 4 — Tuesday, December 29
+
+Title: "Um respiro verde em São Paulo"
+
+Present four mutually exclusive main plans. The group should choose one preferred outing rather than attempting to visit every destination.
+
+### Option A — Parque Ibirapuera + MAC USP
+
+- Walk around Parque Ibirapuera.
+- Enjoy the lake, gardens, architecture, and green spaces.
+- Visit the Museu de Arte Contemporânea da USP if opening hours and exhibitions allow.
+- The Bienal pavilion is a conditional possibility only; an exhibition open on December 29, 2026 has not been confirmed.
+
+### Option B — Jardim Botânico de São Paulo
+
+- Explore the gardens, lakes, and vegetation.
+- Enjoy a quieter nature-focused outing.
+- Account for travel time to the southern part of the city.
+
+### Option C — Parque Estadual da Cantareira, Núcleo Pedra Grande
+
+- A more adventurous option involving forest trails and viewpoints.
+- Make the physical effort and transportation requirements clear.
+- Verify that the park is open on December 29 before including it as an available option.
+
+### Option D — Museu do Ipiranga + Parque da Independência
+
+- Explore the museum's historical exhibitions.
+- Walk through the surrounding gardens.
+- Present this as a history-and-architecture alternative.
+
+### Restaurants for Day 4
+
+Restaurant suggestions must depend on which main outing the group chooses.
+
+For each alternative, show nearby options rather than a single generic list.
+
+For Ibirapuera/MAC USP:
+- Include convenient cafés or casual restaurants near the park and museum, after verifying their locations and availability.
+
+For Jardim Botânico:
+- Include a small selection of restaurants or casual food options near the actual entrance or along a practical route.
+- Do not assume there are restaurants inside the botanical garden unless verified.
+
+For Cantareira:
+- Include convenient food options near the selected park entrance or on the return route.
+- Do not invent restaurants inside the park.
+
+For Museu do Ipiranga:
+- Include practical options near the museum and Parque da Independência.
+- Consider a traditional bakery, casual Brazilian restaurant, or other suitable local option.
+
+Do not populate these lists with famous restaurants that require an inconvenient cross-city detour.
+
+## Day 5 — Wednesday, December 30
+
+Title: "Últimos momentos em São Paulo"
+
+Confirmed logistics:
+- Departure to Vitória at 15:50.
+
+Suggested activities:
+1. Breakfast at a café or bakery.
+2. A short walk around Consolação and Rua Augusta.
+3. Buy souvenirs or enjoy a relaxed final morning.
+
+Plan to leave for the airport around 12:30–13:00, subject to the actual departure airport and traffic.
+
+### Restaurants for Day 5
+
+Present a short list of nearby cafés, bakeries, and informal food options around the hotel and Consolação.
+
+The emphasis should be on convenience and flexibility rather than a special restaurant experience.
+
+Do not schedule a long-distance excursion or a restaurant reservation that could compromise the airport transfer.
+
+# 5. Restaurant recommendation system
+
+Restaurant recommendations are a major feature of this application.
+
+The purpose is to let the family compare interesting places to eat, not to create a fixed dining schedule.
+
+### Required restaurant selection criteria
+
+Prioritize restaurants that:
+1. Are geographically close to the attractions planned for that day and the likely meal time.
+2. Have a clear culinary identity or are particularly interesting to visitors.
+3. Represent São Paulo's gastronomic culture, including traditional establishments.
+4. Include a variety of price levels.
+5. Offer a mix of classic, casual, contemporary, and distinctive dining experiences.
+6. Are practical for a group of five people.
+7. Have sufficiently reliable information to be recommended.
+
+Include all seven restaurants I originally researched:
+- Famiglia Mancini.
+- Sukiya Augusta.
+- Cantina e Pizzaria Piolin.
+- Bar e Lanches Estadão.
+- Fôrno.
+- Z Deli Sandwich Shop.
+- Esther Rooftop.
+
+Retain these establishments unless reliable information shows that a location has permanently closed or is otherwise unsuitable. If an establishment has changed its name, location, or operating status, explain the change rather than silently substituting another business.
+
+### Additional restaurants to consider
+
+Research and select the most relevant options from the following candidates, plus other strong local discoveries if appropriate:
+- Bar da Dona Onça.
+- Ponto Chic.
+- Casa Godinho.
+- Riviera Bar.
+- Bella Paulista.
+- Jardim de Napoli.
+- A Baianeira.
+- Aizomê.
+- Porque Sim.
+- Espaço Kazu.
+- Tanka.
+
+You do not need to include every candidate. Choose the most useful options for each day's actual geographical itinerary.
+
+The restaurant list should not be an exhaustive directory. Aim for approximately 4–7 relevant options per day, with fewer options when the day is mainly a nature excursion.
+
+Avoid repeating the same restaurant across multiple days unless it is genuinely useful because of its location or opening hours.
+
+### Price diversity
+
+Use a consistent price classification based on the approximate cost per person for a typical meal, excluding unusual extras:
+
+- "$" — econômico.
+- "$$" — intermediário.
+- "$$$" — alto.
+- "$$$$" — experiência gastronômica sofisticada.
+
+These categories are approximate, not guaranteed prices.
+
+Whenever possible, provide an approximate per-person price range in Brazilian reais, based on a recent menu or other reliable source. Indicate the date of the price information or clearly state when it is only an estimate.
+
+Do not invent prices. If a reliable estimate cannot be found, show the qualitative price category without a numerical range.
+
+Make the distinction between an expensive restaurant and a casual restaurant clear, without suggesting that higher prices automatically mean better quality.
+
+### Restaurant cards
+
+Each restaurant card should display:
+- Restaurant name.
+- A representative photograph.
+- Cuisine or food type.
+- Short description of what makes it interesting.
+- Price category and approximate per-person price when verifiable.
+- Neighborhood and address.
+- Approximate walking distance or travel distance from the relevant attraction, if calculated reliably.
+- Why it fits that day's itinerary.
+- Official website or verified menu link, where available.
+- Opening-hours verification status.
+- Anonymous feedback controls.
+
+Use the actual restaurant's location when placing it on the map.
+
+Do not invent restaurant locations, addresses, prices, opening hours, or menu items.
+
+### Essential flexibility message
+
+Make the following message visible in every day's restaurant section:
+
+"Os restaurantes são apenas sugestões! Podemos decidir na hora e comer algo simples perto de onde estivermos."
+
+Use a warm, reassuring visual treatment, without making the message look like an error or warning.
+
+Also include this shorter message near the restaurant selector:
+
+"Sem compromisso: se preferirmos, podemos simplesmente escolher algo por perto na hora."
+
+The goal is to inspire the group with good food options while preserving the freedom to decide spontaneously.
+
+Do not require the group to choose a restaurant in advance.
+
+### Restaurant preferences
+
+Restaurant cards must use the same anonymous feedback system as attractions.
+
+Users can select:
+- "Quero muito".
+- "Talvez".
+- "Prefiro não".
+
+Allow users to clear or change their feedback.
+
+Display real aggregate feedback counts for each restaurant.
+
+Restaurant votes should help identify interesting possibilities, but they must not automatically create a reservation or lock the group into a meal.
+
+# 6. Interactive maps — mandatory
+
+Use Leaflet with OpenStreetMap tiles or another suitable mapping library.
+
+The maps must be real interactive geographic maps, not static screenshots or decorative illustrations.
+
+Each day must have its own dedicated map.
+
+When the user selects a day:
+1. Show that day's itinerary.
+2. Show that day's map.
+3. Display only that day's attractions and relevant restaurant options.
+4. Fit the map to the relevant locations.
+5. Update the map when selections or feedback change.
+
+Never show every attraction and restaurant from all five days on a daily map.
+
+### Map markers
+
+Use distinct, accessible marker styles for:
+- Main attractions.
+- Optional attractions.
+- Alternative plans.
+- Restaurants.
+
+Provide a legend.
+
+Clicking a marker should open a popup or side panel containing:
+- Name.
+- Brief description.
+- Category.
+- Address.
+- Feedback summary.
+- Link to the corresponding card.
+
+For restaurant markers, show price category and cuisine when available.
+
+### Restaurant map controls
+
+Restaurant markers can make the map crowded, so provide a simple filter or toggle:
+
+- "Atrações".
+- "Restaurantes".
+- "Tudo".
+
+The map must default to a useful view and must not become cluttered.
+
+The restaurant filter should make it easy to see food options close to the day's planned attractions.
+
+Use real verified coordinates or addresses. Never generate random coordinates.
+
+### Route visualization
+
+Show the proposed sequence of visits with numbered markers.
+
+If practical, implement walking routes using a real routing service.
+
+If no routing service is configured, do not draw arbitrary connecting lines that look like actual roads or navigation routes.
+
+Clearly distinguish a suggested visit sequence from calculated navigation directions.
+
+Do not invent travel times, distances, or traffic information.
+
+For distant excursions, such as Jardim Botânico and Cantareira, clearly indicate that transportation is required.
+
+### Responsive map layout
+
+Desktop:
+- Use a two-column layout when appropriate, with itinerary cards on one side and the map on the other.
+- Keep the map visible while browsing the selected day's attractions when this improves usability.
+
+Mobile:
+- Display the day selector at the top.
+- Present cards in chronological order.
+- Include a clear "Ver mapa do dia" control.
+- Show the map inline or in an expandable panel.
+
+Do not force users to scroll through a large map before reaching the itinerary.
+
+# 7. Anonymous collective feedback
+
+There must be no participant selector, personal profiles, accounts, or individual voting histories.
+
+For every attraction and restaurant, provide three mutually exclusive states:
+- "Quero muito".
+- "Talvez".
+- "Prefiro não".
+
+Clicking a state selects it. Clicking it again clears it.
+
+Users can change their feedback at any time.
+
+Display real aggregate counts, such as:
+- "4 pessoas querem muito".
+- "2 pessoas estão em dúvida".
+- "1 pessoa prefere não".
+
+These numbers are examples of presentation only. Never display them as actual votes unless those votes have been recorded.
+
+If no feedback exists, display "Ainda sem avaliações".
+
+### Shared persistence
+
+The intended experience is that all family members can open the same website on their own devices and contribute to the same collective feedback.
+
+If a backend is available, implement shared persistence using Supabase or an equivalent database.
+
+Support:
+- Anonymous votes.
+- Shared results across devices.
+- Anonymous comments.
+- Persistence after refresh.
+- Updates when other visitors submit feedback.
+
+Do not require login.
+
+Do not collect names or email addresses.
+
+If duplicate submissions must be controlled, use a privacy-conscious solution and explain its limitations rather than introducing participant identities.
+
+If a backend is unavailable, use localStorage and clearly explain that feedback will only be available in that browser and will not automatically synchronize across devices.
+
+Never pretend local storage provides collaborative voting.
+
+# 8. Comments and suggestions
+
+Add an optional field to each day:
+
+"Comentários e sugestões"
+
+Add a general field:
+
+"Mais alguma ideia para a viagem?"
+
+Allow visitors to suggest attractions, restaurants, or changes to the itinerary.
+
+Comments should be anonymous and should not request personal information.
+
+If a backend is configured, persist comments anonymously and make them accessible to the organizer.
+
+Clearly distinguish free-text suggestions from structured votes.
+
+# 9. Collective results
+
+Add a section titled "O que queremos fazer juntos".
+
+Summarize actual collective feedback and identify:
+- Attractions that are popular with the group.
+- Restaurants that are popular with the group.
+- Activities with mixed opinions.
+- Activities or restaurants most people would prefer to skip.
+- The preferred main outing for December 29.
+- Days with too many proposed activities.
+
+Use transparent rules:
+- "Favorito de todos": everyone who has submitted a vote selected "Quero muito", provided sufficient feedback is available to establish unanimity.
+- "Favorito do grupo": at least two positive votes.
+- "Opiniões divididas": meaningful disagreement.
+- "Provavelmente dispensável": at least two negative votes.
+
+Missing votes must not count as negative votes. Do not claim unanimity when feedback is incomplete.
+
+For December 29, highlight the most popular main outing based on actual feedback. Display ties clearly.
+
+These summaries should guide the organizer without automatically deciding the itinerary.
+
+Do not invent votes, infer individual preferences, or finalize the itinerary without explicit organizer action.
+
+# 10. Organizer mode
+
+Provide a simple organizer mode without requiring individual user accounts.
+
+The organizer should be able to:
+- Mark activities and restaurants as confirmed, optional, or removed.
+- Adjust the order of activities.
+- Select the final outing for December 29.
+- Edit descriptions and notes.
+- Review anonymous comments.
+- See collective feedback.
+- Produce a clean final itinerary after collecting feedback.
+
+If a shared backend is implemented, secure editing controls appropriately so ordinary visitors cannot accidentally change the official itinerary.
+
+Do not expose privileged credentials in client-side code.
+
+Keep the public feedback experience simple.
+
+# 11. Sharing and export
+
+Include:
+- A "Copiar resumo" button that copies the final itinerary and collective preferences to the clipboard.
+- A print-friendly version of the itinerary.
+- Browser-based printing so the user can save the itinerary as a PDF.
+- Optional JSON or CSV export of collected feedback.
+- A reset function with a confirmation dialog.
+
+The final itinerary must distinguish:
+- Confirmed travel arrangements.
+- Confirmed activities.
+- Optional activities.
+- Unselected alternatives.
+- Restaurant suggestions.
+- Activities requiring opening-hours verification.
+
+Do not automatically book tickets, restaurants, or transportation.
+
+# 12. Accuracy and restaurant research
+
+Use official restaurant websites, current menus, reliable local guides, and trustworthy sources when researching restaurants.
+
+Verify:
+- That each establishment still exists.
+- Its actual address.
+- Its cuisine and distinctive characteristics.
+- Approximate price level.
+- Opening hours when available.
+- Whether it is a practical option for the planned day.
+
+Use official websites when available.
+
+Do not invent restaurant names, locations, menus, prices, or operating hours.
+
+Restaurant opening hours may differ during the Christmas and New Year period. Clearly flag establishments whose hours for December 26–30, 2026 have not been confirmed.
+
+Do not present normal weekly opening hours as guaranteed holiday availability.
+
+Use actual photographs of the corresponding establishments or their food. If reliable images cannot be obtained, use a tasteful placeholder rather than an unrelated image.
+
+If a restaurant is unavailable or closed, do not silently substitute another restaurant. Explain the limitation and propose a verified nearby alternative.
+
+# 13. Technical implementation
+
+Use the framework and tools available in the development environment. If there is no existing project, choose a modern stack suitable for a lightweight interactive web application.
+
+Prioritize:
+- Reusable components.
+- Structured itinerary data.
+- A single source of truth for attractions, restaurants, feedback, and map markers.
+- Clear separation between content, state management, and UI.
+- Reliable anonymous persistence.
+- Responsive layouts.
+- Accessible controls.
+- Appropriate loading, empty, and error states.
+- Minimal unnecessary dependencies.
+- No dead buttons or fake functionality.
+
+Use stable identifiers for attractions and restaurants so that itinerary cards, maps, feedback records, and summaries always refer to the same destination.
+
+Keep the data model extensible so restaurants and attractions can be edited without rewriting the interface.
+
+The application must remain useful even if optional routing or external data services are unavailable.
+
+# 14. Acceptance tests
+
+Before declaring the application complete, verify that:
+
+1. All five days display the correct dates and activities.
+2. Every day has a dedicated map.
+3. Each map displays only the selected day's attractions, alternatives, and relevant restaurant options.
+4. Restaurant and attraction markers use real, verified geographic locations.
+5. Clicking a marker opens the corresponding details.
+6. Restaurant cards show cuisine, location, price category, and verification status where available.
+7. The seven originally requested restaurants are included or their unavailability is explicitly explained.
+8. Restaurant recommendations cover economical, intermediate, and sophisticated dining.
+9. Restaurant choices are geographically appropriate for each day's itinerary.
+10. The message encouraging spontaneous dining decisions is clearly visible.
+11. Anonymous feedback works for both attractions and restaurants.
+12. Feedback counts reflect actual submissions.
+13. Cards and map popups display consistent feedback.
+14. No fabricated votes, restaurant details, prices, or opening hours are displayed.
+15. Missing feedback is handled correctly.
+16. The December 26 alternatives are clearly distinguished.
+17. The four December 29 outings are mutually exclusive main plans.
+18. Anonymous comments work and persist according to the chosen storage architecture.
+19. Shared feedback synchronizes across devices if a backend is claimed to be implemented.
+20. The final itinerary reflects the organizer's decisions.
+21. Copy, print, and export functions work.
+22. The application is polished and usable on desktop and mobile.
+23. Holiday opening-hour uncertainty is clearly communicated.
+24. The maps do not falsely claim to provide navigation routes without a routing service.
+
+Build and test the actual application. Do not stop after producing a design proposal or a static prototype.
+
+Prioritize visual quality, useful local recommendations, geographical accuracy, flexibility, and a reliable anonymous feedback experience over unnecessary complexity.

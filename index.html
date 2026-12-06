@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>São Paulo, em família — 26 a 30 de dezembro de 2026</title>
+  <meta name="description" content="Roteiro proposto para a viagem em família a São Paulo, de 26 a 30 de dezembro de 2026 — com mapas, restaurantes e votação anônima.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">São Paulo, em família<small>26–30 dez 2026</small></a>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-copy">📋 Copiar resumo</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-print">🖨️ Imprimir / PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-json" title="Exportar avaliações em JSON">JSON</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv" title="Exportar avaliações em CSV">CSV</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-reset" title="Apagar avaliações deste navegador">↺</button>
+        <button type="button" class="btn btn-sm" id="btn-organizer">🔑 Organizador</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra do organizador -->
+  <div class="organizer-bar" id="organizer-bar">
+    <div class="container">
+      <strong>🔑 Modo organizador ativo</strong>
+      <span>Use os controles em cada cartão para confirmar, tornar opcional, remover, reordenar e editar descrições.</span>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-exit-organizer">Sair do modo organizador</button>
+    </div>
+  </div>
+
+  <!-- Aviso sobre o modo de armazenamento -->
+  <div class="container" id="storage-banner" style="display:none; padding-top:14px" aria-live="polite"></div>
+
+  <!-- Herói -->
+  <section class="hero" id="topo">
+    <div class="hero-photo" aria-hidden="true"><img id="hero-img" alt=""></div>
+    <div class="hero-content">
+      <span class="hero-kicker">Guia de viagem da família</span>
+      <h1>São Paulo, em família</h1>
+      <p class="subtitle">Uma viagem para explorar, comer bem e descobrir a cidade juntos.</p>
+      <span class="hero-dates">📅 26–30 de dezembro de 2026 · 5 dias · Bia, os pais, a irmã e você</span>
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-light" id="hero-cta">Vamos escolher nosso roteiro</button>
+        <button type="button" class="btn btn-ghost" id="btn-jump-results">Ver o que queremos fazer juntos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introdução -->
+  <section class="intro">
+    <div class="container intro-grid">
+      <div class="intro-text">
+        <p class="eyebrow">Sobre este guia</p>
+        <h2 class="section-title">Um roteiro proposto — para escolhermos juntos</h2>
+        <p>Este site reúne o roteiro que organizei para nossa viagem a São Paulo: passeios,
+          restaurantes escolhidos a dedo perto de cada dia de programa e mapas para entender
+          onde ficam as coisas.</p>
+        <p><strong>Nada aqui está fechado.</strong> Cada atração e cada restaurante tem botões
+          de avaliação anônima — <em>“Quero muito”, “Talvez”, “Prefiro não”</em> — e um espaço para
+          comentários e sugestões. Os votos de todos aparecem somados, sem nomes e sem cadastro,
+          para ajudarmos a decidir o que entra no plano final.</p>
+        <p>É permitido — e incentivado — pular o que não interessar. A cidade recompensa quem
+          improvisa.</p>
+      </div>
+      <aside class="info-card" aria-label="Informações confirmadas da viagem">
+        <h3>✈️ Informações da viagem</h3>
+        <div class="info-row"><span class="label">Chegada</span><span>26 de dezembro de 2026, às 10h30 — chegada de Bia em São Paulo <span class="tag tag-confirmed">confirmado</span></span></div>
+        <div class="info-row"><span class="label">Volta</span><span>30 de dezembro de 2026, às 15h50 — voo para Vitória <span class="tag tag-confirmed">confirmado</span></span></div>
+        <div class="info-row"><span class="label">Hotel</span><span>Rua Martinho Prado, 173 — Consolação, São Paulo, Brasil <span class="tag tag-confirmed">confirmado</span></span></div>
+        <div class="info-row"><span class="label">Roteiro</span><span>Tudo o mais neste guia é <span class="tag tag-suggested">sugestão</span> — a palavra final é nossa, em família.</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Roteiro por dia -->
+  <main class="itinerary" id="roteiro">
+    <div class="container">
+      <p class="eyebrow">Roteiro dia a dia</p>
+      <h2 class="section-title">Cinco dias, um ritmo confortável</h2>
+      <div class="day-nav" id="day-nav" role="tablist" aria-label="Escolher o dia da viagem"></div>
+      <div id="days"></div>
+    </div>
+  </main>
+
+  <!-- Resultados coletivos -->
+  <section class="results-section" id="resultados">
+    <div class="container">
+      <p class="eyebrow">Resumo coletivo</p>
+      <h2 class="section-title">O que queremos fazer juntos</h2>
+      <p class="card-desc" style="max-width:70ch">Soma das avaliações anônimas de todos que abriram este guia.
+        Serve para orientar nossas escolhas — quem decide o roteiro final continuamos sendo nós.</p>
+      <p class="card-desc" style="max-width:70ch; font-size:.82rem; color:var(--ink-faint)">
+        Regras transparentes: <strong>Favorito de todos</strong> — todo mundo que votou escolheu “quero muito”
+        (com pelo menos 3 avaliações); <strong>Favorito do grupo</strong> — 2 ou mais votos positivos;
+        <strong>Opiniões divididas</strong> — aprovação e rejeição empatadas; <strong>Provavelmente dispensável</strong> —
+        2 ou mais “prefiro não”. Votos ausentes não contam como “não”.</p>
+      <div class="results-grid" id="results-grid"></div>
+    </div>
+  </section>
+
+  <!-- Comentários gerais -->
+  <section class="results-section" id="ideias" style="border-top:0">
+    <div class="container">
+      <p class="eyebrow">Sugestões livres</p>
+      <h2 class="section-title">Mais alguma ideia para a viagem?</h2>
+      <p class="card-desc" style="max-width:70ch">Sugira atrações, restaurantes, mudanças no roteiro ou qualquer outra coisa —
+        de forma anônima, sem precisar identificar ninguém.</p>
+      <div class="comments-block no-print" style="max-width:640px">
+        <form class="comment-form" data-comment-day="general">
+          <label class="visually-hidden" for="comment-general">Sua sugestão anônima</label>
+          <textarea id="comment-general" rows="3" maxlength="2000" placeholder="Escreva sua ideia aqui..." required></textarea>
+          <div style="margin-top:10px"><button type="submit" class="btn btn-outline btn-sm">Enviar sugestão anônima</button></div>
+        </form>
+        <div class="comments-list" id="general-comments-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>São Paulo, em família</strong> — guia colaborativo da viagem de 26 a 30 de dezembro de 2026.</p>
+      <p>Preços são estimativas de fontes públicas recentes e podem mudar; horários dos restaurantes e
+        atrações <strong>ainda precisam ser confirmados para o período de festas</strong>. Nenhuma reserva é feita
+        automaticamente por este site.</p>
+      <p class="no-print">🔑 A área do organizador permite confirmar itens, ajustar a ordem e definir a saída de 29/12.</p>
+    </div>
+  </footer>
+
+  <!-- Diálogo do organizador -->
+  <dialog class="organizer-dialog" id="organizer-dialog">
+    <form class="dlg-body" id="org-form" method="dialog">
+      <h2>Modo organizador</h2>
+      <p class="card-desc">Digite o PIN combinado para liberar os controles de edição do itinerário.
+        Visitantes comuns não precisam disso para avaliar e comentar.</p>
+      <input type="password" id="org-pin" autocomplete="off" placeholder="PIN" aria-label="PIN do organizador" required>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="org-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-green btn-sm">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/supabase-provider.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

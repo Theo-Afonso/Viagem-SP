@@ -1,0 +1,15 @@
+### Deployment and hosting requirements
+
+Deploy the application to **GitHub Pages** as a static website. The project must work when hosted at a repository subpath, such as `https://USERNAME.github.io/REPOSITORY/`, not only at the root domain.
+
+- Use a static frontend compatible with GitHub Pages.
+- Configure the build and deployment workflow using GitHub Actions.
+- Handle asset paths and client-side routing correctly for GitHub Pages.
+- Use Supabase as the shared backend for anonymous voting, comments, and synchronized results across devices.
+- Provide clear setup instructions for configuring Supabase, database tables, Row Level Security (RLS) policies, environment variables, and GitHub Actions.
+- Use only publishable client-side credentials in the frontend. Never expose Supabase secret or service-role keys.
+- Do not assume that frontend-only validation provides security. Enforce access restrictions in the database.
+- Keep the application functional without Supabase in demo mode, using local storage and clearly indicating that votes are not shared.
+- Ensure the final site is usable through a single public URL on mobile phones without requiring visitors to create accounts.
+
+The app must be fully usable after deployment, not just run locally. Include a README with exact deployment instructions and a checklist for testing the production URL.
