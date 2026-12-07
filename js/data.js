@@ -657,20 +657,20 @@
     {
       id: 'd1', dow: 'Sábado', dateLabel: '26 de dezembro de 2026',
       title: 'Chegada e primeiros passeios',
-      intro: 'Dia de chegada: como a Bia só pousa às 10h30, hoje começamos mais tarde (nos outros dias o encontro é às 9h30). Almoço com o pai perto do hotel, contato com o bairro e um fim de tarde leve entre o Museu do Futebol e o Pátio Higienópolis — com flexibilidade para encurtar se o cansaço da viagem bater.',
+      intro: 'Dia de chegada: como vocês chegam às 10h30, hoje começamos mais tarde (nos outros dias o encontro seria as 10h00). Almoço com meu pai perto do hotel, contato com o bairro e um fim de tarde leve entre o Museu do Futebol e o Pátio Higienópolis — com flexibilidade para encurtar se o cansaço da viagem bater.',
       schedule: [
-        { time: '10h30', label: 'Chegada de Bia em São Paulo ✈️', kind: 'confirmed' },
+        { time: '10h30', label: 'Chegada em São Paulo ✈️', kind: 'confirmed' },
         { time: '11h00', label: 'Transfer para o hotel (Rua Martinho Prado, 173) e check-in', kind: 'main' },
-        { time: '12h30', label: 'Almoço com o pai perto do hotel — decidimos o lugar na hora 🍽️', kind: 'family' },
+        { time: '12h30', label: 'Almoço com meu pai perto do hotel — decidimos o lugar na hora 🍽️', kind: 'family' },
         { time: '14h30', label: 'Praça Roosevelt + Parque Augusta, a pé', kind: 'main' },
         { time: '16h30', label: 'Museu do Futebol (Pacaembu)', kind: 'main' },
         { time: '18h00', label: 'Shopping Pátio Higienópolis — passeio e compras', kind: 'main' },
         { time: '19h30', label: 'Jantar: no Pátio Higienópolis ou perto do hotel', kind: 'food' }
       ],
       logistics: [
-        'Bia chega a São Paulo às 10h30.',
+        'chegam a São Paulo às 10h30.',
         'Transfer para o hotel na Rua Martinho Prado, 173, Consolação.',
-        'Almoço com o pai perto do hotel — compromisso de família confirmado, decidimos o restaurante na hora.'
+        'Almoço com meu pai perto do hotel — compromisso de família confirmado, decidimos o restaurante na hora.'
       ],
       sequence: ['att-hotel', 'att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
       attractions: ['att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
@@ -682,7 +682,7 @@
       notice: {
         type: 'terra',
         icon: '🧳',
-        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se o grupo preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai é compromisso confirmado.</strong>'
+        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se a gente preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai é compromisso confirmado.</strong>'
       }
     },
     {
@@ -701,7 +701,7 @@
         { time: '19h30', label: 'Pizza na minha casa, com a minha família 🍕', kind: 'family' }
       ],
       logistics: [
-        'Noite: pizza na minha casa, com a minha família. Compromisso de família confirmado — fora das sugestões de restaurante.'
+        'Noite: pizza na minha casa, com a minha família.'
       ],
       sequence: ['att-trianon', 'att-masp', 'att-cidade-matarazzo', 'att-casa-das-rosas', 'att-japan-house', 'att-itau-cultural', 'att-sesc-paulista', 'att-street-food-paulista'],
       attractions: ['att-trianon', 'att-masp', 'att-cidade-matarazzo', 'att-casa-das-rosas', 'att-japan-house', 'att-itau-cultural', 'att-sesc-paulista', 'att-street-food-paulista'],
@@ -738,12 +738,7 @@
       restaurants: ['rest-estadao', 'rest-mancini', 'rest-dona-onca', 'rest-ponto-chic', 'rest-casa-godinho', 'rest-porque-sim', 'rest-kazu', 'rest-tanka'],
       extraRestaurants: [
         'O próprio Mercado Municipal é um destino de almoço: sanduíche de mortadela no balcão do Hocca ou pastel de bacalhau contam como refeição completa.'
-      ],
-      notice: {
-        type: 'terra',
-        icon: '📅',
-        html: '<strong>Cuidado com a segunda-feira (28/12):</strong> o Farol Santander <em>geralmente fecha às segundas</em> — se o grupo quiser ir, remarque para outro dia. O Espaço Kazu <em>também costuma fechar às segundas</em>. Horários de Ponto Chic, Casa Godinho, Tanka e restaurantes da Liberdade devem ser confirmados para o período de festas.'
-      }
+      ]
     },
     {
       id: 'd4', dow: 'Terça', dateLabel: '29 de dezembro de 2026',
