@@ -199,7 +199,7 @@
       ? '<span class="price-tag">' + esc(r.price) + '</span> <span>' + esc(r.priceRange) + '</span>'
       : '<span class="price-tag">' + esc(r.price) + '</span> <span>categoria aproximada</span>';
     return '<article class="card' + (removed ? ' card-removed' : '') + '" id="card-' + restId + '">' +
-      '<div class="card-media">' + photoHtml(r, true) + statusBadge(restId, 'suggested') + '</div>' +
+      '<div class="card-media">' + photoHtml(r, true) + statusBadge(restId, r.status || 'suggested') + '</div>' +
       '<div class="card-body">' +
       '<div class="card-kicker">' + esc(r.cuisine) + '</div>' +
       '<h3>' + esc(r.name) + '</h3>' +

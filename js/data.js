@@ -341,6 +341,23 @@
       hours: 'Unidade Augusta: 24 horas (segundo site oficial e guias, 2025).',
       photo: null, ph: 'ph-sea'
     },
+    'rest-gato-que-ri': {
+      name: 'O Gato Que Ri',
+      cuisine: 'Cantina italiana tradicional',
+      price: '$$', priceRange: '≈ R$ 60–100 por pessoa (estimativa de guias, 2025)',
+      address: 'Largo do Arouche, 37/41, República',
+      neighborhood: 'República / Vila Buarque (a ~10 min a pé da Praça Roosevelt)',
+      lat: -23.5413785, lon: -46.6446625,
+      days: ['d1'],
+      status: 'confirmed',
+      fit: {
+        d1: 'ALMOÇO CONFIRMADO COM O PAI no dia 26 — cantina clássica do Largo do Arouche, a caminho da Praça Roosevelt (a tarde do dia 26 começa logo ali).'
+      },
+      desc: 'Cantina tradicional italiana do Largo do Arouche, famosa pelo steak frites com batata palha e pelo clima de restaurante antigo. Escolha fechada para o almoço com o pai.',
+      website: 'https://www.ogatoqueri.com.br/',
+      hours: 'Abre ao meio-dia; confirmar horário especial de dezembro no site oficial. Tel.: (11) 3331-0089.',
+      photo: null, ph: 'ph-terra'
+    },
     'rest-jardim-napoli': {
       name: 'Jardim de Napoli',
       cuisine: 'Cantina italiana tradicional',
@@ -661,7 +678,7 @@
       schedule: [
         { time: '10h30', label: 'Chegada em São Paulo ✈️', kind: 'confirmed' },
         { time: '11h00', label: 'Transfer para o hotel (Rua Martinho Prado, 173) e check-in', kind: 'main' },
-        { time: '12h30', label: 'Almoço com meu pai perto do hotel — decidimos o lugar na hora 🍽️', kind: 'family' },
+        { time: '12h30', label: 'Almoço com meu pai perto do hotel — Restaurante o Gato que ri 🍽️', kind: 'family' },
         { time: '14h30', label: 'Praça Roosevelt + Parque Augusta, a pé', kind: 'main' },
         { time: '16h30', label: 'Museu do Futebol (Pacaembu)', kind: 'main' },
         { time: '18h00', label: 'Shopping Pátio Higienópolis — passeio e compras', kind: 'main' },
@@ -670,19 +687,19 @@
       logistics: [
         'chegam a São Paulo às 10h30.',
         'Transfer para o hotel na Rua Martinho Prado, 173, Consolação.',
-        'Almoço com meu pai perto do hotel — compromisso de família confirmado, decidimos o restaurante na hora.'
+        'Almoço com meu pai perto do hotel!.'
       ],
       sequence: ['att-hotel', 'att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
       attractions: ['att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
       alternatives: [],
-      restaurants: ['rest-forno', 'rest-estadao', 'rest-sukiya', 'rest-jardim-napoli', 'rest-esther-rooftop'],
+      restaurants: ['rest-gato-que-ri', 'rest-forno', 'rest-estadao', 'rest-sukiya', 'rest-jardim-napoli', 'rest-esther-rooftop'],
       extraRestaurants: [
         'No Pátio Higienópolis há várias cafeterias e restaurantes em um só lugar — contamos com eles para o jantar do dia 26 se a tarde terminar lá. (Estabelecimentos específicos a confirmar na hora.)'
       ],
       notice: {
         type: 'terra',
         icon: '🧳',
-        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se a gente preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai é compromisso confirmado.</strong>'
+        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se a gente preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai é compromisso confirmado: O Gato Que Ri (Largo do Arouche), 12h30.</strong>'
       }
     },
     {
