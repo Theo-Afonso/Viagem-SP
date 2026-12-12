@@ -158,7 +158,7 @@
 
   function statusBadge(id, baseStatus) {
     const st = organizerStatusOf(id);
-    if (st === 'confirmed') return '<span class="card-status tag-confirmed">Confirmado</span>';
+    if (st === 'confirmed') return '<span class="card-status tag-confirmed">Combinado</span>';
     if (st === 'removed') return '<span class="card-status" style="color:#94452e">Removido pelo organizador</span>';
     if (st === 'optional') return '<span class="card-status tag-suggested">Opcional</span>';
     if (baseStatus === 'confirmed') return '<span class="card-status tag-confirmed">Confirmado</span>';
@@ -231,7 +231,7 @@
 
   /* ---------------- Render dos dias ---------------- */
 
-  const SCHEDULE_LEGEND = { confirmed: 'Confirmado', family: 'Família', food: 'Refeição', main: 'Passeio', optional: 'Opcional' };
+  const SCHEDULE_LEGEND = { confirmed: '', family: 'Família', food: 'Refeição', main: 'Passeio', optional: 'Opcional' };
 
   function scheduleHtml(day) {
     const items = day.schedule || [];
@@ -260,7 +260,7 @@
       '<h2>' + esc(day.title) + '</h2><p class="day-intro">' + esc(day.intro) + '</p></div>';
 
     (day.logistics || []).forEach((l) => {
-      html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">✔️</span><div><strong>Confirmado:</strong> ' + esc(l) + ' <span class="tag tag-confirmed">confirmado</span></div></div>';
+      html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">✔️</span><div>' + esc(l) + '</div></div>';
     });
     if (day.notice) {
       html += '<div class="notice notice-' + (day.notice.type === 'green' ? 'green' : 'terra') + '"><span class="icon" aria-hidden="true">' + day.notice.icon + '</span><div>' + day.notice.html + '</div></div>';
@@ -350,7 +350,7 @@
     });
 
     if (day.id === 'd2') {
-      html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">🍕</span><div><strong>Jantar de família:</strong> pizza na minha casa com a minha família — atividade confirmada e separada das sugestões de restaurante acima.</div></div>';
+      html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">🍕</span><div><strong>Jantar de família:</strong> pizza na minha casa com a minha família — jantar ja combinado com eles, so voces me confirmarem.</div></div>';
     }
 
     html += commentsHtml(day.id);
@@ -505,7 +505,7 @@
     lines.push('');
     D.days.forEach((d) => {
       lines.push('--- ' + d.dow.toUpperCase() + ', ' + d.dateLabel.toUpperCase() + ': ' + d.title.toUpperCase() + ' ---');
-      (d.logistics || []).forEach((l) => lines.push('[CONFIRMADO] ' + l));
+      (d.logistics || []).forEach((l) => lines.push('[COMBINADO] ' + l));
       (d.attractions || []).forEach((id) => {
         const st = (org.statuses || {})[id];
         if (st === 'removed') return;

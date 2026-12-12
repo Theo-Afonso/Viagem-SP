@@ -349,13 +349,12 @@
       neighborhood: 'República / Vila Buarque (a ~10 min a pé da Praça Roosevelt)',
       lat: -23.5413785, lon: -46.6446625,
       days: ['d1'],
-      status: 'confirmed',
       fit: {
-        d1: 'ALMOÇO CONFIRMADO COM O PAI no dia 26 — cantina clássica do Largo do Arouche, a caminho da Praça Roosevelt (a tarde do dia 26 começa logo ali).'
+        d1: 'ALMOÇO COM MEU PAI no dia 26 — cantina clássica do Largo do Arouche, a caminho da Praça Roosevelt (a tarde do dia 26 começa logo ali).'
       },
-      desc: 'Cantina tradicional italiana do Largo do Arouche, famosa pelo steak frites com batata palha e pelo clima de restaurante antigo. Escolha fechada para o almoço com o pai.',
+      desc: 'Cantina tradicional italiana do Largo do Arouche, famosa pelo steak frites com batata palha e pelo clima de restaurante antigo. Escolhido para o almoço com o pai.',
       website: 'https://www.ogatoqueri.com.br/',
-      hours: 'Abre ao meio-dia; confirmar horário especial de dezembro no site oficial. Tel.: (11) 3331-0089.',
+      hours: 'Abre ao meio-dia; Tel.: (11) 3331-0089.',
       photo: null, ph: 'ph-terra'
     },
     'rest-jardim-napoli': {
@@ -416,9 +415,9 @@
       fit: {
         d2: 'Praticidade máxima se visitarem o MASP: a casa da chef Manuelle Ferraz funcionou no mezanino do museu.'
       },
-      desc: 'Cozinha brasileira da chef Manu Ferraz (ex-premiada pelo VEJA Comer & Beber). IMPORTANTE: a casa-mãe na Barra Funda encerrou as atividades em dezembro de 2025; a continuidade da unidade do MASP precisa ser confirmada antes de contar com ela.',
+      desc: 'Cozinha brasileira da chef Manu Ferraz (ex-premiada pelo VEJA Comer & Beber).',
       website: 'https://www.masp.org.br/',
-      hours: 'SITUAÇÃO A CONFIRMAR (dez/2025): a operação do MASP pode ter terminado. Ter plano B na Paulista.',
+      hours: '',
       unmapped: true,
       photo: null, ph: 'ph-terra'
     },
@@ -678,7 +677,7 @@
       schedule: [
         { time: '10h30', label: 'Chegada em São Paulo ✈️', kind: 'confirmed' },
         { time: '11h00', label: 'Transfer para o hotel (Rua Martinho Prado, 173) e check-in', kind: 'main' },
-        { time: '12h30', label: 'Almoço com meu pai perto do hotel — Restaurante o Gato que ri 🍽️', kind: 'family' },
+        { time: '12h30', label: 'Almoço com meu pai perto do hotel — Restaurante o Gato que ri 🍽️', kind: 'main' },
         { time: '14h30', label: 'Praça Roosevelt + Parque Augusta, a pé', kind: 'main' },
         { time: '16h30', label: 'Museu do Futebol (Pacaembu)', kind: 'main' },
         { time: '18h00', label: 'Shopping Pátio Higienópolis — passeio e compras', kind: 'main' },
@@ -687,7 +686,7 @@
       logistics: [
         'chegam a São Paulo às 10h30.',
         'Transfer para o hotel na Rua Martinho Prado, 173, Consolação.',
-        'Almoço com meu pai perto do hotel!.'
+        'Almoço com meu pai perto do hotel!'
       ],
       sequence: ['att-hotel', 'att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
       attractions: ['att-praca-roosevelt', 'att-parque-augusta', 'att-museu-futebol', 'att-patio-higienopolis'],
@@ -699,7 +698,7 @@
       notice: {
         type: 'terra',
         icon: '🧳',
-        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se a gente preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai é compromisso confirmado: O Gato Que Ri (Largo do Arouche), 12h30.</strong>'
+        html: '<strong>Dia de chegada:</strong> a ordem acima é o plano, mas tudo depois do almoço é flexível — se a gente preferir descansar no hotel e jantar perto, perfeito. <strong>Almoço com o pai: O Gato Que Ri (Largo do Arouche), 12h30.</strong>'
       }
     },
     {
@@ -715,7 +714,7 @@
         { time: '15h30', label: 'Casa das Rosas', kind: 'main' },
         { time: '16h30', label: 'Sesc Avenida Paulista, Itaú Cultural ou Japan House — a depender da vontade', kind: 'optional' },
         { time: '18h30', label: 'Volta ao hotel para descansar', kind: 'main' },
-        { time: '19h30', label: 'Pizza na minha casa, com a minha família 🍕', kind: 'family' }
+        { time: '19h30', label: 'Jantar na minha casa, com a minha família!', kind: 'family' }
       ],
       logistics: [
         'Noite: pizza na minha casa, com a minha família.'
@@ -785,7 +784,7 @@
         },
         {
           id: 'out-jardim-botanico', label: 'B', name: 'Jardim Botânico (+ arredores)',
-          desc: 'Jardins, lagos e mata preservada — a saída mais tranquila e contemplativa. Ao redor: o Zoológico de São Paulo fica ao lado (ingresso à parte) e o Parque do Estado fica na mesma avenida.',
+          desc: 'Jardins, lagos e mata preservada — a saída mais tranquila e contemplativa. Ao redor: o Zoológico de São Paulo fica ao lado (ingresso à parte) e o Parque do Estado fica na mesma avenida, podemos visitar se quiserem.',
           transport: 'Zona sul: ≈ 40–50 min de carro/táxi do hotel. Ingresso necessário (abre seg–sex das 9h às 17h).'
         },
         {
@@ -803,10 +802,10 @@
     {
       id: 'd5', dow: 'Quarta', dateLabel: '30 de dezembro de 2026',
       title: 'Últimos momentos em São Paulo',
-      intro: 'Encontro às 9h30. Manhã leve: café da manhã sem pressa, uma última caminhada pela Consolação e pela Rua Augusta, lembrancinhas de última hora e mala pronta. Sem excursões longas — o relógio manda.',
+      intro: 'Encontro às 9h30. Manhã leve: café da manhã sem pressa, uma última caminhada pela Consolação e pela Rua Augusta. Sem excursões longas.',
       schedule: [
         { time: '9h30', label: 'Encontro; café da manhã tranquilo (Bella Paulista ou padaria por perto) ☕', kind: 'confirmed' },
-        { time: '10h30', label: 'Caminhada pela Consolação e Rua Augusta — lembrancinhas', kind: 'main' },
+        { time: '10h30', label: 'Caminhada pela Consolação e Rua Augusta ', kind: 'main' },
         { time: '11h45', label: 'Volta ao hotel: malas e check-out', kind: 'main' },
         { time: '12h30', label: 'Saída para o aeroporto 🚗', kind: 'confirmed' },
         { time: '15h50', label: 'Voo de volta para Vitória ✈️', kind: 'confirmed' }
