@@ -521,9 +521,10 @@ footer .container { border-top: 1px solid var(--line); padding-top: 26px; }
 .mpop a.m-link { font-size: .8rem; font-weight: 700; }
 
 /* ---------- Impressão ---------- */
-#mobile-map-toggle { display: none; }
+/* ---------- Botão do mapa (mobile) ---------- */
+.mobile-map-toggle { display: none; }
 @media (max-width: 999px) {
-  #mobile-map-toggle { display: inline-flex; }
+  .mobile-map-toggle { display: inline-flex; }
 }
 
 @media print {

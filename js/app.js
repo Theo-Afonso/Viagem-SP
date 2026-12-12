@@ -378,7 +378,7 @@
       '</div>' +
       '<div class="map-note">Os números mostram apenas uma <strong>sequência sugerida</strong> de visitas — não são rotas de navegação nem tempos de trajeto. Clique nos marcadores para ver detalhes.</div>' +
       '</div>' +
-      '<button type="button" class="btn btn-outline no-print" id="mobile-map-toggle" data-show-map-day="' + day.id + '">Ver mapa do dia</button>' +
+      '<button type="button" class="btn btn-outline no-print mobile-map-toggle" data-show-map-day="' + day.id + '">Ver mapa do dia</button>' +
       '</div></div>';
 
     // Restaurantes
@@ -424,6 +424,8 @@
     if (!window.matchMedia('(max-width: 999px)').matches) return;
     // Mobile: mapa fica oculto até o botão "Ver mapa do dia"
     holder.style.display = (opts && opts.showMap) ? '' : 'none';
+    const mbtn = document.querySelector('.mobile-map-toggle[data-show-map-day="' + dayId + '"]');
+    if (mbtn) mbtn.style.display = (opts && opts.showMap) ? 'none' : '';
     if (opts && opts.showMap) {
       window.SPMaps.renderDay(dayId, mapEl);
       if (opts.scroll) holder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -645,7 +647,7 @@
         return;
       }
       // Botão mobile "ver mapa do dia"
-      const m = e.target.closest('#mobile-map-toggle, [data-show-map-day]');
+      const m = e.target.closest('.mobile-map-toggle, [data-show-map-day]');
       if (m) {
         selectDay(m.dataset.mapDay || m.dataset.showMapDay, { showMap: true, scroll: true });
         return;
