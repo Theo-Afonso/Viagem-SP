@@ -812,13 +812,7 @@
     renderAllDays();
 
     // Modo demo/compartilhado — aviso honesto
-    const demo = Store.name !== 'supabase';
-    const banner = $('#storage-banner');
-    banner.style.display = '';
-    banner.innerHTML = demo
-      ? '<div class="notice" style="margin:0"><span class="icon" aria-hidden="true">🔒</span><div><strong>Modo demonstração:</strong> as sugestões ficam salvas <strong>apenas neste navegador</strong> (localStorage) e <strong>não sincronizam</strong> entre dispositivos. Para compartilhar as sugestões da família, configure o Supabase seguindo o README.</div></div>'
-      : '<div class="notice notice-green" style="margin:0"><span class="icon" aria-hidden="true">🌐</span><div><strong>Sugestões compartilhadas ativas:</strong> os comentários de todos aparecem aqui em tempo real, sem cadastro e sem coletar nomes ou e-mails.</div></div>';
-
+    
     wireGlobal();
     selectDay('d1');
   }
