@@ -352,7 +352,7 @@
       fit: {
         d1: 'ALMOÇO COM MEU PAI no dia 26 — cantina clássica do Largo do Arouche, a caminho da Praça Roosevelt (a tarde do dia 26 começa logo ali).'
       },
-      desc: 'Cantina tradicional italiana do Largo do Arouche, famosa pelo steak frites com batata palha e pelo clima de restaurante antigo. Escolhido para o almoço com o pai.',
+      desc: 'Cantina tradicional italiana do Largo do Arouche, famosa pelo steak frites com batata palha e pelo clima de restaurante antigo. Escolhido para o almoço com meu pai.',
       website: 'https://www.ogatoqueri.com.br/',
       hours: 'Abre ao meio-dia; Tel.: (11) 3331-0089.',
       photo: null, ph: 'ph-terra'
@@ -717,7 +717,7 @@
         { time: '19h30', label: 'Jantar na minha casa, com a minha família!', kind: 'family' }
       ],
       logistics: [
-        'Noite: pizza na minha casa, com a minha família.'
+        'Noite: jantar na minha casa, com a minha família.'
       ],
       sequence: ['att-trianon', 'att-masp', 'att-cidade-matarazzo', 'att-casa-das-rosas', 'att-japan-house', 'att-itau-cultural', 'att-sesc-paulista', 'att-street-food-paulista'],
       attractions: ['att-trianon', 'att-masp', 'att-cidade-matarazzo', 'att-casa-das-rosas', 'att-japan-house', 'att-itau-cultural', 'att-sesc-paulista', 'att-street-food-paulista'],

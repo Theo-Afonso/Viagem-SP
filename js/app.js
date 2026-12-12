@@ -350,7 +350,7 @@
     });
 
     if (day.id === 'd2') {
-      html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">🍕</span><div><strong>Jantar de família:</strong> pizza na minha casa com a minha família — jantar ja combinado com eles, so voces me confirmarem.</div></div>';
+      html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">🏠</span><div><strong>Jantar de família:</strong> jantar na minha casa com a minha família — jantar ja combinado com eles, so voces me confirmarem.</div></div>';
     }
 
     html += commentsHtml(day.id);
