@@ -122,7 +122,8 @@
     return '<div class="card-links">' + links.join('') + '</div>';
   }
 
-  function photoHtml(item, isRest) {
+  function photoHtml(item, isRest, key) {
+    if (item.photos && item.photos.length) return carouselHtml(item, key || item.id);
     if (item.photo) return '<img src="' + esc(item.photo) + '" alt="' + esc(item.name) + '" loading="lazy">';
     if (isRest) {
       const ph = item.ph || '';
@@ -132,6 +133,116 @@
     }
     return '<div class="photo-placeholder" role="img" aria-label="' + esc(item.name) + '">' +
       '<span class="ph-name">' + esc(item.name) + '</span></div>';
+  }
+
+  /* ---------------- Carrossel + lightbox ---------------- */
+
+  const carRegistry = {}; // carId -> lista de fotos {src, credit, page}
+
+  function carouselHtml(item, itemKey) {
+    const photos = item.photos;
+    const carId = itemKey;
+    carRegistry[carId] = photos;
+    const slides = photos.map((p, i) =>
+      '<img src="' + esc(p.src) + '" alt="' + esc(item.name) + '" loading="lazy" class="car-slide' + (i === 0 ? ' on' : '') + '" data-idx="' + i + '">').join('');
+    const multi = photos.length > 1;
+    const controls = multi
+      ? '<button type="button" class="car-btn car-prev" data-car="' + esc(carId) + '" data-dir="-1" aria-label="Foto anterior">‹</button>' +
+        '<button type="button" class="car-btn car-next" data-car="' + esc(carId) + '" data-dir="1" aria-label="Próxima foto">›</button>' +
+        '<span class="car-dots" role="tablist" aria-label="Selecionar foto">' +
+        photos.map((p, i) => '<button type="button" class="car-dot' + (i === 0 ? ' on' : '') + '" data-car="' + esc(carId) + '" data-idx="' + i + '" aria-label="Foto ' + (i + 1) + '"></button>').join('') +
+        '</span>'
+      : '';
+    const credit = photos[0]
+      ? '<a class="car-credit" href="' + esc(photos[0].page) + '" target="_blank" rel="noopener" title="Ver fonte da imagem">' + esc(photos[0].credit) + ' ↗</a>'
+      : '';
+    return '<div class="carousel" data-carousel="' + esc(carId) + '" ' + (multi ? 'data-multi="1"' : '') + '>' +
+      '<div class="car-frame">' + slides + '</div>' + controls +
+      '<span class="car-zoom-hint" aria-hidden="true">🔍</span>' +
+      '</div>' + credit;
+  }
+
+  function carSetIndex(carId, idx) {
+    const car = document.querySelector('[data-carousel="' + carId + '"]');
+    if (!car) return;
+    const slides = $$('.car-slide', car);
+    const dots = $$('.car-dot', car);
+    const n = slides.length;
+    const cur = slides.findIndex((s) => s.classList.contains('on'));
+    const next = ((idx < 0 ? n - 1 : idx) % n);
+    slides.forEach((s, i) => s.classList.toggle('on', i === next));
+    dots.forEach((d, i) => d.classList.toggle('on', i === next));
+    // Atualiza o crédito do cartão conforme a foto visível
+    const card = car.closest('.card');
+    const link = card && $('.car-credit', card);
+    const photos = carRegistry[carId] || [];
+    if (link && photos[next]) {
+      link.href = photos[next].page;
+      link.textContent = photos[next].credit + ' ↗';
+      link.title = 'Ver fonte da imagem';
+    }
+    void cur;
+  }
+
+  let lbEl = null;
+  let lbState = { list: [], idx: 0 };
+
+  function ensureLightbox() {
+    if (lbEl) return lbEl;
+    lbEl = document.createElement('div');
+    lbEl.id = 'lightbox';
+    lbEl.className = 'lightbox';
+    lbEl.setAttribute('role', 'dialog');
+    lbEl.setAttribute('aria-modal', 'true');
+    lbEl.setAttribute('aria-label', 'Foto ampliada');
+    lbEl.innerHTML =
+      '<button type="button" class="lb-close" aria-label="Fechar">✕</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Foto anterior">‹</button>' +
+      '<figure><img alt=""><figcaption><a target="_blank" rel="noopener"></a></figcaption></figure>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Próxima foto">›</button>';
+    document.body.appendChild(lbEl);
+    lbEl.addEventListener('click', (e) => {
+      if (e.target === lbEl || e.target.closest('.lb-close')) return closeLightbox();
+      if (e.target.closest('.lb-prev')) return lbMove(-1);
+      if (e.target.closest('.lb-next')) return lbMove(1);
+    });
+    return lbEl;
+  }
+
+  function openLightbox(carId, idx) {
+    const list = carRegistry[carId];
+    if (!list || !list.length) return;
+    lbState = { list, idx: idx || 0, carId };
+    const lb = ensureLightbox();
+    lbRender();
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('.lb-close', lb).focus();
+  }
+
+  function closeLightbox() {
+    if (!lbEl) return;
+    lbEl.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function lbRender() {
+    const { list, idx } = lbState;
+    const p = list[idx];
+    const lb = lbEl;
+    $('img', lb).src = p.src;
+    $('img', lb).alt = p.credit || '';
+    const a = $('figcaption a', lb);
+    a.href = p.page;
+    a.textContent = p.credit + ' — Wikimedia Commons ↗';
+    $('.lb-prev', lb).style.display = list.length > 1 ? '' : 'none';
+    $('.lb-next', lb).style.display = list.length > 1 ? '' : 'none';
+  }
+
+  function lbMove(dir) {
+    const n = lbState.list.length;
+    lbState.idx = (lbState.idx + dir + n) % n;
+    lbRender();
   }
 
   function orgButtons(id) {
@@ -174,7 +285,7 @@
     const removed = organizerStatusOf(id) === 'removed';
     const desc = override || a.desc;
     return '<article class="card' + (removed ? ' card-removed' : '') + '" id="card-' + id + '">' +
-      '<div class="card-media">' + photoHtml(a, false) +
+      '<div class="card-media">' + photoHtml(a, false, id) +
       (seq ? '<span class="seq-badge" aria-hidden="true">' + seq + '</span>' : '') +
       statusBadge(id, a.status) + '</div>' +
       '<div class="card-body">' +
@@ -199,7 +310,7 @@
       ? '<span class="price-tag">' + esc(r.price) + '</span> <span>' + esc(r.priceRange) + '</span>'
       : '<span class="price-tag">' + esc(r.price) + '</span> <span>categoria aproximada</span>';
     return '<article class="card' + (removed ? ' card-removed' : '') + '" id="card-' + restId + '">' +
-      '<div class="card-media">' + photoHtml(r, true) + statusBadge(restId, r.status || 'suggested') + '</div>' +
+      '<div class="card-media">' + photoHtml(r, true, restId) + statusBadge(restId, r.status || 'suggested') + '</div>' +
       '<div class="card-body">' +
       '<div class="card-kicker">' + esc(r.cuisine) + '</div>' +
       '<h3>' + esc(r.name) + '</h3>' +
@@ -603,6 +714,33 @@
 
   function wireGlobal() {
     wireMapRail();
+
+    // Carrossel de fotos e lightbox
+    document.addEventListener('click', (e) => {
+      const dot = e.target.closest('.car-dot');
+      if (dot) { carSetIndex(dot.dataset.car, parseInt(dot.dataset.idx, 10)); return; }
+      const btn = e.target.closest('.car-btn');
+      if (btn) {
+        const car = document.querySelector('[data-carousel="' + btn.dataset.car + '"]');
+        if (!car) return;
+        const cur = $$('.car-slide', car).findIndex((s) => s.classList.contains('on'));
+        carSetIndex(btn.dataset.car, cur + parseInt(btn.dataset.dir, 10));
+        return;
+      }
+      const slide = e.target.closest('.car-slide');
+      if (slide) {
+        const car = slide.closest('[data-carousel]');
+        if (car && carRegistry[car.dataset.carousel]) {
+          openLightbox(car.dataset.carousel, parseInt(slide.dataset.idx, 10));
+        }
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lbEl || !lbEl.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') lbMove(-1);
+      else if (e.key === 'ArrowRight') lbMove(1);
+    });
 
     // Navegação de dias
     $('#day-nav').addEventListener('click', (e) => {

@@ -124,8 +124,13 @@ Depois do deploy, verifique no celular e no desktop:
 - **Coordenadas**: verificadas via OpenStreetMap (Nominatim) a partir dos endereços reais, dez/2025.
   Restaurantes sem coordenada verificada aparecem sem marcador no mapa (endereço no cartão) —
   nenhuma posição foi inventada.
-- **Fotos**: atrações usam fotografias reais dos locais (Wikimedia Commons). Restaurantes sem
-  fotografia verificável recebem um cartão tipográfico neutro, nunca a foto de outro lugar.
+- **Fotos**: atrações usam fotografias reais dos locais, baixadas do **Wikimedia Commons**
+  e servidas localmente de `img/` (nenhuma requisição externa ao abrir a página). Cada atração
+  com mais de uma foto tem um **carrossel** (setas, bolinhas e clique na foto para ampliar no
+  lightbox, com navegação por teclado ←/→/Esc). O **crédito do autor e da licença** aparece no
+  cartão e no lightbox, com link para a página original no Commons — cada foto pode ser
+  auditada por esse link. Restaurantes sem fotografia verificável recebem um cartão tipográfico
+  neutro, nunca a foto de outro lugar.
 - **Preços**: estimativas com fonte e data indicadas; categorias `$`–`$$$$` são aproximadas.
 - **Horários**: os horários regulares **não garantem** funcionamento entre 26–30/12/2026 —
   os cartões sinalizam o que precisa ser confirmado.

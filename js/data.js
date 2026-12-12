@@ -12,34 +12,155 @@
 (function () {
   'use strict';
 
-  // Imagens (Wikimedia Commons — fotos reais dos locais)
+  // Imagens locais (baixadas da Wikimedia Commons para img/ — site autônomo,
+  // sem hotlink). Créditos por foto no objeto PHOTOS, logo abaixo.
   const IMG = {
-    hero: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Vista_da_Avenida_Paulista_-_Sesc_Avenida_Paulista_por_Rodrigo_Tetsuo_Argenton_%281%29.jpg/1920px-Vista_da_Avenida_Paulista_-_Sesc_Avenida_Paulista_por_Rodrigo_Tetsuo_Argenton_%281%29.jpg',
-    praca_roosevelt: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Passeio_de_Helic%C3%B3ptero_em_S%C3%A3o_Paulo13.jpg/960px-Passeio_de_Helic%C3%B3ptero_em_S%C3%A3o_Paulo13.jpg',
-    parque_augusta: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Parque_Augusta_%282017%29_02.jpg/960px-Parque_Augusta_%282017%29_02.jpg',
-    museu_futebol: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Est%C3%A1dio_Municipal_Paulo_Machado_de_Carvalho.jpg',
-    patio_higienopolis: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Shopping_Higien%C3%B3polis_070912_REFON_1.JPG/960px-Shopping_Higien%C3%B3polis_070912_REFON_1.JPG',
-    masp: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_05.jpg/960px-Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_05.jpg',
-    trianon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jardim_Paulista_e_Cerqueira.jpg/960px-Jardim_Paulista_e_Cerqueira.jpg',
-    matarazzo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Cidade_Matarazzo_2025.jpg/960px-Cidade_Matarazzo_2025.jpg',
-    casa_das_rosas: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/CasaDasRosas.jpg/960px-CasaDasRosas.jpg',
-    japan_house: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Japan_House_%284%29.jpg/960px-Japan_House_%284%29.jpg',
-    itau_cultural: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/At_Paulista_Avenue%2C_S%C3%A3o_Paulo%2C_Brazil_2018_081.jpg/960px-At_Paulista_Avenue%2C_S%C3%A3o_Paulo%2C_Brazil_2018_081.jpg',
-    sesc_paulista: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Sesc_Avenida_Paulista_%2818%29.jpg/960px-Sesc_Avenida_Paulista_%2818%29.jpg',
-    copan: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Copan_ST.jpg/960px-Copan_ST.jpg',
-    galeria_rock: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Shopping_Center_Grandes_Galerias_-_Galeria_do_Rock_3.jpg/960px-Shopping_Center_Grandes_Galerias_-_Galeria_do_Rock_3.jpg',
-    mercado_municipal: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/ROGERIOCASSIMIRO_MERCADOMUNICIPAL_SAOPAULO_SP_%2840066551745%29.jpg/960px-ROGERIOCASSIMIRO_MERCADOMUNICIPAL_SAOPAULO_SP_%2840066551745%29.jpg',
-    mosteiro_sao_bento: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/MosteiroSBento-SP.jpg/960px-MosteiroSBento-SP.jpg',
-    catedral_se: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Webysther_20190306142509_-_Catedral_Metropolitana_de_S%C3%A3o_Paulo.jpg/960px-Webysther_20190306142509_-_Catedral_Metropolitana_de_S%C3%A3o_Paulo.jpg',
-    liberdade: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Liberdade.png/960px-Liberdade.png',
-    farol_santander: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Altino_Arantes_and_Others_2.jpg/960px-Altino_Arantes_and_Others_2.jpg',
-    ibirapuera: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Parque_do_ibirapuera_visto_do_c%C3%A9u.jpg/960px-Parque_do_ibirapuera_visto_do_c%C3%A9u.jpg',
-    mac_usp: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Fachada-mac-usp.jpg/960px-Fachada-mac-usp.jpg',
-    jardim_botanico: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Imagens_da_Cidade_de_S%C3%A3o_Paulo_e_Zool%C3%B3gico_da_Capital_Paulista._%2832538300477%29.jpg/960px-Imagens_da_Cidade_de_S%C3%A3o_Paulo_e_Zool%C3%B3gico_da_Capital_Paulista._%2832538300477%29.jpg',
-    museu_ipiranga: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Logo_Museu_do_Ipiranga_%E2%80%93_USP.svg/langpt-960px-Logo_Museu_do_Ipiranga_%E2%80%93_USP.svg.png',
-    parque_independencia: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Webysther_20190304150755_-_Parque_da_Independ%C3%AAncia.jpg/960px-Webysther_20190304150755_-_Parque_da_Independ%C3%AAncia.jpg',
-    rua_augusta: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rua_Augusta_esq_Luis_Coelho.jpg/960px-Rua_Augusta_esq_Luis_Coelho.jpg',
-    ed_esther: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Edificio_Esther%2C_July_2012.jpg/960px-Edificio_Esther%2C_July_2012.jpg'
+    hero: 'img/local-hero.jpg',
+    praca_roosevelt: 'img/local-praca_roosevelt.jpg',
+    parque_augusta: 'img/local-parque_augusta.jpg',
+    museu_futebol: 'img/local-museu_futebol.jpg',
+    patio_higienopolis: 'img/local-patio_higienopolis.jpg',
+    masp: 'img/local-masp.jpg',
+    trianon: 'img/local-trianon.jpg',
+    matarazzo: 'img/local-matarazzo.jpg',
+    casa_das_rosas: 'img/local-casa_das_rosas.jpg',
+    japan_house: 'img/local-japan_house.jpg',
+    itau_cultural: 'img/local-itau_cultural.jpg',
+    sesc_paulista: 'img/local-sesc_paulista.jpg',
+    copan: 'img/local-copan.jpg',
+    galeria_rock: 'img/local-galeria_rock.jpg',
+    mercado_municipal: 'img/local-mercado_municipal.jpg',
+    mosteiro_sao_bento: 'img/local-mosteiro_sao_bento.jpg',
+    catedral_se: 'img/local-catedral_se.jpg',
+    liberdade: 'img/local-liberdade.jpg',
+    farol_santander: 'img/local-farol_santander.jpg',
+    ibirapuera: 'img/local-ibirapuera.jpg',
+    mac_usp: 'img/local-mac_usp.jpg',
+    jardim_botanico: 'img/local-jardim_botanico.jpg',
+    museu_ipiranga: 'img/local-parque_independencia.jpg',
+    parque_independencia: 'img/local-parque_independencia.jpg',
+    rua_augusta: 'img/local-rua_augusta.jpg',
+    ed_esther: 'img/local-ed_esther.jpg'
+  };
+
+  // Carrosséis por atração: {src, credit, page} — o crédito (autor + licença)
+  // é exigido pelas licenças CC e aparece no cartão e no lightbox.
+  const C = (k) => 'img/att-' + k + '.jpg';
+  const PHOTOS = {
+    'att-praca-roosevelt': [
+      { src: IMG.praca_roosevelt, credit: 'Foto: Ana Paula Hirama (CC BY-SA 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Passeio_de_Helic%C3%B3ptero_em_S%C3%A3o_Paulo13.jpg' },
+      { src: C('roosevelt-1'), credit: 'Foto: Alexandre Giesbrecht (CC BY 3.0)', page: 'https://commons.wikimedia.org/wiki/File:Praca_Roosevelt_02.jpg' }
+    ],
+    'att-parque-augusta': [
+      { src: IMG.parque_augusta, credit: 'Foto: Sturm (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Parque_Augusta_(2017)_02.jpg' },
+      { src: C('augusta-1'), credit: 'Foto: Sturm (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Parque_Augusta_(2017)_03.jpg' }
+    ],
+    'att-museu-futebol': [
+      { src: IMG.museu_futebol, credit: 'Foto: Paula Marina Castro (CC BY-SA 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Municipal_Paulo_Machado_de_Carvalho.jpg' },
+      { src: C('museu-futebol-1'), credit: 'Foto: Adauto Neto (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Pel%C3%A9_10,_Museu_do_futebol,_Pacaembu_(6070080673).jpg' },
+      { src: C('museu-futebol-2'), credit: 'Foto: Beraldo Leal (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Museu_do_Futebol_(3847426460).jpg' }
+    ],
+    'att-patio-higienopolis': [
+      { src: IMG.patio_higienopolis, credit: 'Foto: Jose Reynaldo da Fonseca (CC BY-SA 3.0)', page: 'https://commons.wikimedia.org/wiki/File:Shopping_Higien%C3%B3polis_070912_REFON_1.JPG' },
+      { src: C('patio-higienopolis-1'), credit: 'Foto: Mike Peel (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Christmas_tree_at_Shopping_P%C3%A1tio_Higien%C3%B3polis_2018_01.jpg' },
+      { src: C('patio-higienopolis-2'), credit: 'Foto: Jose Reynaldo da Fonseca (CC BY-SA 3.0)', page: 'https://commons.wikimedia.org/wiki/File:Shopping_Higien%C3%B3polis_070912_REFON_7.JPG' }
+    ],
+    'att-trianon': [
+      { src: IMG.trianon, credit: 'Foto: Wikimedia Commons (ver fonte)', page: 'https://commons.wikimedia.org/wiki/File:Jardim_Paulista_e_Cerqueira.jpg' },
+      { src: C('trianon-1'), credit: 'Foto: Lukaaz (CC BY-SA 3.0)', page: 'https://commons.wikimedia.org/wiki/File:Parque_Trianon_em_S%C3%A3o_Paulo.JPG' },
+      { src: C('trianon-2'), credit: 'Foto: Daderot (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Parque_Trianon_-_S%C3%A3o_Paulo,_Brazil_-_DSC07131.JPG' }
+    ],
+    'att-masp': [
+      { src: IMG.masp, credit: 'Foto: ProtoplasmaKid (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_05.jpg' },
+      { src: C('masp-1'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:MASP_Brazil.jpg' },
+      { src: C('masp-2'), credit: 'Foto: ProtoplasmaKid (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Trianon_Masp_del_Metro_de_S%C3%A3o_Paulo_01.jpg' }
+    ],
+    'att-cidade-matarazzo': [
+      { src: IMG.matarazzo, credit: 'Foto: Pedu0303 (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Cidade_Matarazzo_2025.jpg' }
+    ],
+    'att-casa-das-rosas': [
+      { src: IMG.casa_das_rosas, credit: 'Foto: Delma Paz (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:CasaDasRosas.jpg' },
+      { src: C('casa-das-rosas-1'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_023.jpg' },
+      { src: C('casa-das-rosas-2'), credit: 'Foto: Boaventuravinicius (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Casa_das_Rosas_na_Avenida_Paulista.jpg' }
+    ],
+    'att-japan-house': [
+      { src: IMG.japan_house, credit: 'Foto: Rodrigo Tetsuo Argenton (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Japan_House_(4).jpg' }
+    ],
+    'att-itau-cultural': [
+      { src: IMG.itau_cultural, credit: 'Foto: Mike Peel (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:At_Paulista_Avenue,_S%C3%A3o_Paulo,_Brazil_2018_081.jpg' },
+      { src: C('itau-cultural-1'), credit: 'Foto: Dornicke (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Ita%C3%BA_Cultural_01.JPG' },
+      { src: C('itau-cultural-2'), credit: 'Foto: Wilfredo Rodríguez (domínio público)', page: 'https://commons.wikimedia.org/wiki/File:Ita%C3%BA_Cultural,_Avenida_Paulista,_Brazil.jpg' }
+    ],
+    'att-sesc-paulista': [
+      { src: IMG.sesc_paulista, credit: 'Foto: Rodrigo Argenton (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Sesc_Avenida_Paulista_(18).jpg' },
+      { src: C('sesc-paulista-1'), credit: 'Foto: Boaventuravinicius (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:SESC_Avenida_Paulista_em_2024.jpg' },
+      { src: C('sesc-paulista-2'), credit: 'Foto: Rodrigo Tetsuo Argenton (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Vista_da_Avenida_Paulista_-_Sesc_Avenida_Paulista_por_Rodrigo_Tetsuo_Argenton_(1).jpg' }
+    ],
+    'att-copan': [
+      { src: IMG.copan, credit: 'Foto: Silvio Tanaka (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Copan_ST.jpg' },
+      { src: C('copan-1'), credit: 'Foto: Dornicke (domínio público)', page: 'https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan,_SP.jpg' },
+      { src: C('copan-2'), credit: 'Foto: José Eduardo Deboni (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan,_S%C3%A3o_Paulo,_2008.jpg' }
+    ],
+    'att-galeria-rock': [
+      { src: IMG.galeria_rock, credit: 'Foto: MariliaKaz (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Shopping_Center_Grandes_Galerias_-_Galeria_do_Rock_3.jpg' },
+      { src: C('galeria-rock-1'), credit: 'Foto: Eli Kazuyuki Hayasaka (CC BY-SA 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Galeria_do_Rock_e_Galeria_Olido_(5539613657).jpg' },
+      { src: C('galeria-rock-2'), credit: 'Foto: Enio Prado (CC BY-SA 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Galeria_do_Rock_em_S%C3%A3o_Paulo_-_SP_(48769411477).jpg' }
+    ],
+    'att-mercado-municipal': [
+      { src: IMG.mercado_municipal, credit: 'Foto: MTur Destinos (domínio público)', page: 'https://commons.wikimedia.org/wiki/File:ROGERIOCASSIMIRO_MERCADOMUNICIPAL_SAOPAULO_SP_(40066551745).jpg' },
+      { src: C('mercado-1'), credit: 'Foto: Wilfredo Rodríguez (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg' },
+      { src: C('mercado-2'), credit: 'Foto: Wilfredo Rodríguez (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg' }
+    ],
+    'att-mosteiro-sao-bento': [
+      { src: IMG.mosteiro_sao_bento, credit: 'Foto: Maik Pereira (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:MosteiroSBento-SP.jpg' },
+      { src: C('mosteiro-1'), credit: 'Foto: Wilfredo Rodríguez (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Sanctuary_of_the_Mosteiro_de_Sao_Bento.jpg' },
+      { src: C('mosteiro-2'), credit: 'Foto: Wilfredo Rodríguez (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Choir_and_apse_of_the_Mosteiro_de_Sao_Bento.jpg' }
+    ],
+    'att-catedral-se': [
+      { src: IMG.catedral_se, credit: 'Foto: Webysther Nunes (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Webysther_20190306142509_-_Catedral_Metropolitana_de_S%C3%A3o_Paulo.jpg' },
+      { src: C('catedral-se-1'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9,_S%C3%A3o_Paulo,_Brazil.jpg' },
+      { src: C('catedral-se-2'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg' }
+    ],
+    'att-liberdade': [
+      { src: IMG.liberdade, credit: 'Foto: Rodrigo C Braga (domínio público)', page: 'https://commons.wikimedia.org/wiki/File:Liberdade.png' },
+      { src: C('liberdade-1'), credit: 'Foto: Dornicke (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Liberdade,_S%C3%A3o_Paulo_01.jpg' },
+      { src: C('liberdade-2'), credit: 'Foto: Dornicke (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Liberdade,_S%C3%A3o_Paulo_02.jpg' }
+    ],
+    'att-farol-santander': [
+      { src: IMG.farol_santander, credit: 'Foto: Donatas Dabravolskas (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Altino_Arantes_and_Others_2.jpg' },
+      { src: C('farol-1'), credit: 'Foto: Dornicke (domínio público)', page: 'https://commons.wikimedia.org/wiki/File:Altino_Arantes_Building.jpg' },
+      { src: C('farol-2'), credit: 'Foto: Webysther Nunes (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Webysther_20190306142802_-_Edif%C3%ADcio_Altino_Arantes.jpg' }
+    ],
+    'att-ibirapuera': [
+      { src: IMG.ibirapuera, credit: 'Foto: Fernando Stankuns (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Parque_do_ibirapuera_visto_do_c%C3%A9u.jpg' },
+      { src: C('ibirapuera-1'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Ibirapuera_Park_in_S%C3%A3o_Paulo.jpg' },
+      { src: C('ibirapuera-2'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Ibirapuera_Park,_S%C3%A3o_Paulo,_Brazil.jpg' }
+    ],
+    'att-mac-usp': [
+      { src: IMG.mac_usp, credit: 'Foto: Beatrizberto (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Fachada-mac-usp.jpg' },
+      { src: C('mac-usp-1'), credit: 'Foto: Stella Dauer (CC BY-SA 2.0)', page: 'https://commons.wikimedia.org/wiki/File:MAC-USP,_exposi%C3%A7%C3%A3o_1.jpg' },
+      { src: C('mac-usp-2'), credit: 'Foto: RPFigueiredo (CC BY-SA 3.0)', page: 'https://commons.wikimedia.org/wiki/File:Niemeyer_MAC_USP.JPG' }
+    ],
+    'att-jardim-botanico': [
+      { src: IMG.jardim_botanico, credit: 'Foto: Governo do Estado de São Paulo (CC BY 2.0)', page: 'https://commons.wikimedia.org/wiki/File:Imagens_da_Cidade_de_S%C3%A3o_Paulo_e_Zool%C3%B3gico_da_Capital_Paulista._(32538300477).jpg' },
+      { src: C('jardim-botanico-1'), credit: 'Foto: Wilfredo Rodríguez (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Museu_Bot%C3%A2nico_Dr._Jo%C3%A3o_Barbosa_Rodrigues,_Jardim_Bot%C3%A2nico_de_S%C3%A3o_Paulo.jpg' },
+      { src: C('jardim-botanico-2'), credit: 'Foto: Wilfredo Rodríguez (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Paseo_cubierto_con_bancos_en_el_Jardim_Botanico_de_Sao_Paulo.jpg' }
+    ],
+    'att-zoo-sp': [
+      { src: C('zoo-1'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Phoenicopterus_ruber_in_S%C3%A3o_Paulo_Zoo.jpg' },
+      { src: C('zoo-2'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Flamenco_in_S%C3%A3o_Paulo_Zoo_05.jpg' }
+    ],
+    'att-museu-ipiranga': [
+      { src: IMG.parque_independencia, credit: 'Foto: Webysther (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Webysther_20190304150755_-_Parque_da_Independ%C3%AAncia.jpg' },
+      { src: C('ipiranga-1'), credit: 'Foto: Mike Peel (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Museu_do_Ipiranga_2018_001.jpg' },
+      { src: C('ipiranga-2'), credit: 'Foto: Nicola Rago Jr (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Parque_da_Independ%C3%AAncia_e_fonte.jpg' },
+      { src: C('ipiranga-3'), credit: 'Foto: RenataCanuto (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Jardim_Parque_da_Independ%C3%AAncia,_S%C3%A3o_Paulo_-_SP.jpg' }
+    ],
+    'att-passeio-consolacao': [
+      { src: IMG.rua_augusta, credit: 'Foto: FrancisW (CC BY-SA 3.0)', page: 'https://commons.wikimedia.org/wiki/File:Rua_Augusta_esq_Luis_Coelho.jpg' },
+      { src: C('consolacao-1'), credit: 'Foto: Vinicius Reis (CC BY-SA 4.0)', page: 'https://commons.wikimedia.org/wiki/File:Rua_Augusta_Consola%C3%A7%C3%A3o.jpg' },
+      { src: C('consolacao-2'), credit: 'Foto: Wilfredo Rodríguez (CC0)', page: 'https://commons.wikimedia.org/wiki/File:Rua_Augusta,_Sao_Paulo_city.jpg' }
+    ]
   };
 
   // ATRAÇÕES ------------------------------------------------------
@@ -286,6 +407,11 @@
       photo: IMG.rua_augusta, marker: 'attraction', status: 'suggested'
     }
   };
+
+  // Anexa os carrosséis às atrações
+  Object.keys(PHOTOS).forEach((id) => {
+    if (ATTRACTIONS[id]) ATTRACTIONS[id].photos = PHOTOS[id];
+  });
 
   // RESTAURANTES --------------------------------------------------
   // price: '$' econômico | '$$' intermediário | '$$$' alto | '$$$$' sofisticado
