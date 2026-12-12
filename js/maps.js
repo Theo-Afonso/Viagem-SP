@@ -44,18 +44,6 @@
     });
   }
 
-  function feedbackSummaryHtml(id) {
-    const t = window.SPStorage.getTallies()[id];
-    if (!t || (t.love + t.maybe + t.skip) === 0) {
-      return '<div class="m-fb">Ainda sem avaliações</div>';
-    }
-    const bits = [];
-    if (t.love) bits.push('<span class="dot dot-love"></span>' + t.love + ' querem muito');
-    if (t.maybe) bits.push('<span class="dot dot-maybe"></span>' + t.maybe + ' em dúvida');
-    if (t.skip) bits.push('<span class="dot dot-skip"></span>' + t.skip + ' preferem não');
-    return '<div class="m-fb">' + bits.join(' · ') + '</div>';
-  }
-
   function popupHtml(entry) {
     const isRest = entry.kind === 'restaurant';
     const item = isRest ? window.SPData.restaurants[entry.id] : window.SPData.attractions[entry.id];
@@ -73,7 +61,6 @@
       (item.address ? '<div class="m-addr">' + item.address + '</div>' : '') +
       '<div class="m-desc">' + desc + '</div>' +
       fit + hours + optNote +
-      feedbackSummaryHtml(entry.id) +
       '<a href="#card-' + entry.id + '" class="m-link" data-scroll-card="' + entry.id + '">Ver no roteiro ↓</a>' +
       '</div>';
   }
@@ -145,17 +132,6 @@
     if (el) renderDay(dayId, el);
   }
 
-  /** Atualiza apenas o conteúdo dos popups abertos (feedback em tempo real) */
-  function refreshOpenPopups() {
-    Object.values(state).forEach((st) => {
-      st.group.eachLayer((layer) => {
-        if (layer.isPopupOpen && layer.isPopupOpen() && layer._entry) {
-          layer.setPopupContent(popupHtml(layer._entry));
-        }
-      });
-    });
-  }
-
   /** Recalcula o tamanho do mapa (ex.: painel que expandiu/recolheu) */
   function invalidate(dayId) {
     const st = state[dayId];
@@ -169,5 +145,5 @@
     return !!(el && el._leaflet_id && state[dayId]);
   }
 
-  window.SPMaps = { renderDay, setFilter, FILTER_LABELS: MAP_FILTERS, refreshOpenPopups, invalidate, isRendered };
+  window.SPMaps = { renderDay, setFilter, FILTER_LABELS: MAP_FILTERS, invalidate, isRendered };
 })();

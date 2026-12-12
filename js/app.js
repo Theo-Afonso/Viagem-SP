@@ -1,6 +1,5 @@
 /* ============================================================
-   app.js — Interface, feedback anônimo, comentários, resultados,
-   modo organizador, exportação.
+   app.js — Interface, comentários, modo organizador, exportação.
    ============================================================ */
 
 (function () {
@@ -10,12 +9,6 @@
   const Store = window.SPStorage;
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
-
-  const VOTE_LABELS = {
-    love: { btn: 'Quero muito', icon: '❤️', one: '1 pessoa quer muito', many: (n) => n + ' pessoas querem muito' },
-    maybe: { btn: 'Talvez', icon: '🤔', one: '1 pessoa está em dúvida', many: (n) => n + ' pessoas estão em dúvida' },
-    skip: { btn: 'Prefiro não', icon: '🙅', one: '1 pessoa prefere não', many: (n) => n + ' pessoas preferem não' }
-  };
 
   let organizer = false;
   let currentDay = 'd1';
@@ -35,8 +28,6 @@
     t._h = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  function pluralize(n, one, many) { return n === 1 ? one : many(n); }
-
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
@@ -50,59 +41,6 @@
       ta.remove();
       return ok;
     }
-  }
-
-  /* ---------------- Feedback ---------------- */
-
-  function countsHtml(id) {
-    const t = Store.getTallies()[id];
-    if (!t || (t.love + t.maybe + t.skip) === 0) {
-      return '<div class="fb-counts"><span class="fb-empty">Ainda sem avaliações</span></div>';
-    }
-    const bits = [];
-    if (t.love) bits.push('<span><span class="dot dot-love" aria-hidden="true"></span>' + pluralize(t.love, VOTE_LABELS.love.one, VOTE_LABELS.love.many) + '</span>');
-    if (t.maybe) bits.push('<span><span class="dot dot-maybe" aria-hidden="true"></span>' + pluralize(t.maybe, VOTE_LABELS.maybe.one, VOTE_LABELS.maybe.many) + '</span>');
-    if (t.skip) bits.push('<span><span class="dot dot-skip" aria-hidden="true"></span>' + pluralize(t.skip, VOTE_LABELS.skip.one, VOTE_LABELS.skip.many) + '</span>');
-    return '<div class="fb-counts">' + bits.join('') + '</div>';
-  }
-
-  function feedbackHtml(id) {
-    const my = Store.getMyVote ? Store.getMyVote(id) : null;
-    const btn = (v) => '<button type="button" class="fb-btn fb-' + v + '" data-vote="' + v + '" data-item="' + id + '" aria-pressed="' + (my === v) + '">' +
-      '<span aria-hidden="true">' + VOTE_LABELS[v].icon + '</span> ' + VOTE_LABELS[v].btn + '</button>';
-    return '<div class="feedback-box" data-feedback="' + id + '">' +
-      '<div class="feedback-label">O que achamos disso? (anônimo)</div>' +
-      '<div class="feedback-buttons">' + btn('love') + btn('maybe') + btn('skip') + '</div>' +
-      '<div data-counts>' + countsHtml(id) + '</div>' +
-      '</div>';
-  }
-
-  let feedbackWired = false;
-  function wireFeedback(root) {
-    if (feedbackWired) return; // delegação única — renderAllDays recria os cartões
-    feedbackWired = true;
-    root.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-vote]');
-      if (!b) return;
-      const id = b.dataset.item;
-      const v = b.dataset.vote;
-      const current = Store.getMyVote(id);
-      const next = current === v ? null : v; // clicar de novo limpa
-      await Store.setVote(id, next);
-    });
-  }
-
-  function refreshAllCounts() {
-    $$('[data-feedback]').forEach((box) => {
-      const c = $('[data-counts]', box);
-      if (c) c.innerHTML = countsHtml(box.dataset.feedback);
-      $$('.fb-btn', box).forEach((b) => {
-        b.setAttribute('aria-pressed', String(Store.getMyVote(b.dataset.item) === b.dataset.vote));
-      });
-    });
-    if (window.SPMaps) window.SPMaps.refreshOpenPopups();
-    renderGeneralComments();
-    renderResults();
   }
 
   /* ---------------- Cartões ---------------- */
@@ -296,7 +234,6 @@
       (a.note ? '<div class="card-note">' + esc(a.note) + '</div>' : '') +
       externalLinksHtml(a) +
       orgButtons(id) +
-      feedbackHtml(id) +
       '</div></article>';
   }
 
@@ -323,7 +260,6 @@
       (r.note ? '<div class="rest-note-closed">⚠️ ' + esc(r.note) + '</div>' : '') +
       website +
       orgButtons(restId) +
-      feedbackHtml(restId) +
       '</div></article>';
   }
 
@@ -332,7 +268,7 @@
     const items = list.map((c) => '<div class="comment-item">' + esc(c.text) +
       '<div class="c-meta">comentário anônimo · ' + new Date(c.createdAt || c.created_at).toLocaleString('pt-BR') + '</div></div>').join('');
     return '<div class="comments-block no-print">' +
-      '<label for="comment-' + dayId + '" class="feedback-label">Comentários e sugestões (anônimo)</label>' +
+      '<label for="comment-' + dayId + '" class="comments-label">Comentários e sugestões (anônimo)</label>' +
       '<form class="comment-form" data-comment-day="' + dayId + '">' +
       '<textarea id="comment-' + dayId + '" rows="2" maxlength="2000" placeholder="Sugira um lugar, um horário melhor, ou conte o que achou..." required></textarea>' +
       '<div style="margin-top:8px"><button type="submit" class="btn btn-outline btn-sm">Enviar sugestão anônima</button></div>' +
@@ -382,7 +318,7 @@
 
     // Passeios do dia 29 (mutuamente exclusivos)
     if (day.isOutingChoice) {
-      html += '<h3 class="sub-block-title">Escolham UMA saída principal <span class="count">' + day.outingsDetail.length + ' opções — vote na sua preferida</span></h3>';
+      html += '<h3 class="sub-block-title">Escolham UMA saída principal <span class="count">' + day.outingsDetail.length + ' opções — combinamos qual fica</span></h3>';
       const finalOuting = (Store.getOrganizerState().finalOuting);
       if (organizer) {
         html += '<div class="org-tools"><strong>Organizador:</strong> definir a saída final de 29/12 — ' +
@@ -395,7 +331,6 @@
         if (fo) html += '<div class="notice notice-green"><span class="icon" aria-hidden="true">✅</span><div><strong>Decidido pelo organizador:</strong> a saída de 29/12 será a Opção ' + fo.label + ' — ' + esc(fo.name) + '.</div></div>';
       }
       day.outingsDetail.forEach((o) => {
-        const tallies = Store.getTallies()[o.id] || { love: 0, maybe: 0, skip: 0 };
         const removed = organizerStatusOf(o.id) === 'removed';
         const override = (Store.getOrganizerState().notes || {})[o.id];
         html += '<article class="card' + (removed ? ' card-removed' : '') + '" id="card-' + o.id + '">' +
@@ -406,7 +341,7 @@
           '<div class="card-meta"><span>🚗 ' + esc(o.transport) + '</span></div>' +
           '<div class="card-links"><a class="card-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.name + ', São Paulo') + '" target="_blank" rel="noopener">📍 Google Maps ↗</a></div>' +
           (o.warning ? '<div class="rest-note-closed">⚠️ ' + esc(o.warning) + '</div>' : '') +
-          orgButtons(o.id) + feedbackHtml(o.id) +
+          orgButtons(o.id) +
           '</div></article>';
       });
     }
@@ -451,7 +386,7 @@
       '<div class="rest-flex-msg"><span class="icon" aria-hidden="true">🍽️</span><div>' +
       '<strong>Os restaurantes são apenas sugestões!</strong> Podemos decidir na hora e comer algo simples perto de onde estivermos.' +
       '</div></div>' +
-      '<p class="card-desc" style="margin:0 0 14px">Sem compromisso: se preferirmos, podemos simplesmente escolher algo por perto na hora. Os votos servem só para ver o que interessa ao grupo.</p>';
+      '<p class="card-desc" style="margin:0 0 14px">Sem compromisso: se preferirmos, podemos simplesmente escolher algo por perto na hora — a gente conversa e decide junto.</p>';
 
     html += '<div class="results-grid" style="margin-bottom:18px">';
     (day.restaurants || []).forEach((rid) => { html += restaurantCard(rid, day); });
@@ -544,70 +479,9 @@
       '<div class="c-meta">comentário anônimo · ' + new Date(c.createdAt || c.created_at).toLocaleString('pt-BR') + '</div></div>').join('');
   }
 
-  /* ---------------- Resultados coletivos ---------------- */
-
-  function classify(t) {
-    const total = t.love + t.maybe + t.skip;
-    if (total < 2) return null; // um voto só ainda não mostra tendência
-    if (t.love === total && total >= 3) return { cat: 'all', label: 'Favorito de todos' };
-    if (t.love >= 2 && t.skip === 0) return { cat: 'group', label: 'Favorito do grupo' };
-    if (t.love >= 2 && t.skip >= 2) return { cat: 'mixed', label: 'Opiniões divididas' };
-    if (t.skip >= 2) return { cat: 'skip', label: 'Provavelmente dispensável' };
-    if (t.love >= 2 && t.maybe >= 2) return { cat: 'mixed', label: 'Opiniões divididas' };
-    return null;
-  }
-
-  function renderResults() {
-    const wrap = $('#results-grid');
-    if (!wrap) return;
-    const tallies = Store.getTallies();
-    const groups = { all: [], group: [], mixed: [], skip: [] };
-    const consider = (id) => {
-      const t = tallies[id];
-      if (!t) return;
-      const c = classify(t);
-      if (c) groups[c.cat].push({ id, t, label: c.label });
-    };
-    D.attractionsList.forEach((a) => consider(a.id));
-    D.restaurantsList.forEach((r) => consider(r.id));
-
-    const li = (x) => '<li><span class="r-name">' + esc(D.itemName(x.id)) + '</span><span class="r-val">' + x.t.love + '♥ · ' + x.t.maybe + '? · ' + x.t.skip + '✕</span></li>';
-    const list = (arr) => arr.length ? '<ul class="result-list">' + arr.map(li).join('') + '</ul>' : '<p class="result-empty">Ainda sem avaliações suficientes.</p>';
-
-    // Passeio preferido do dia 29
-    const d4 = D.days[3];
-    const outingVotes = d4.outings.map((id) => ({ id, t: tallies[id] || { love: 0, maybe: 0, skip: 0 } }));
-    const maxLove = Math.max(...outingVotes.map((o) => o.t.love));
-    const top = maxLove > 0 ? outingVotes.filter((o) => o.t.love === maxLove) : [];
-    let outingHtml;
-    if (!top.length) {
-      outingHtml = '<p class="result-empty">Ninguém votou ainda — vote nas opções do dia 29.</p>';
-    } else if (top.length > 1) {
-      outingHtml = '<p><strong>Empate!</strong> ' + top.map((o) => esc(D.itemName(o.id)) + ' (' + o.t.love + '♥)').join(' · ') + '</p>';
-    } else {
-      outingHtml = '<p><strong>' + esc(D.itemName(top[0].id)) + '</strong> lidera com ' + top[0].t.love + ' voto(s) "quero muito".</p>';
-    }
-
-    // Dias com muitas atividades propostas
-    const busy = D.days
-      .map((d) => ({ day: d, n: (d.attractions || []).length + (d.alternatives || []).length }))
-      .filter((x) => x.n >= 6)
-      .map((x) => '<li><span class="r-name">' + esc(x.day.dow + ', ' + x.day.dateLabel) + '</span><span class="r-val">' + x.n + ' opções no mesmo dia</span></li>')
-      .join('');
-
-    wrap.innerHTML =
-      '<div class="result-card"><h3>❤️ <span class="badge-cat badge-all">Favorito de todos</span></h3>' + list(groups.all) + '</div>' +
-      '<div class="result-card"><h3>👍 <span class="badge-cat badge-group">Favorito do grupo</span></h3>' + list(groups.group) + '</div>' +
-      '<div class="result-card"><h3>🤔 <span class="badge-cat badge-mixed">Opiniões divididas</span></h3>' + list(groups.mixed) + '</div>' +
-      '<div class="result-card"><h3>🙅 <span class="badge-cat badge-skip">Provavelmente dispensável</span></h3>' + list(groups.skip) + '</div>' +
-      '<div class="result-card"><h3>🌳 Saída preferida de 29/12</h3>' + outingHtml + '</div>' +
-      '<div class="result-card"><h3>📅 Dias cheios de opções</h3>' + (busy ? '<ul class="result-list">' + busy + '</ul>' : '<p class="result-empty">Nenhum dia sobrecarregado.</p>') + '</div>';
-  }
-
   /* ---------------- Resumo / exportação ---------------- */
 
   function buildSummaryText() {
-    const tallies = Store.getTallies();
     const org = Store.getOrganizerState();
     const lines = [];
     lines.push('SÃO PAULO, EM FAMÍLIA — 26 a 30 de dezembro de 2026');
@@ -620,29 +494,22 @@
       (d.attractions || []).forEach((id) => {
         const st = (org.statuses || {})[id];
         if (st === 'removed') return;
-        const t = tallies[id];
         const tag = st === 'confirmed' ? '[CONFIRMADO]' : ((D.attractions[id].status !== 'suggested' || st === 'optional') ? '[OPCIONAL]' : '[SUGERIDO]');
-        const votes = t ? ' (♥' + t.love + ' ?' + t.maybe + ' ✕' + t.skip + ')' : '';
-        lines.push(tag + ' ' + D.itemName(id) + votes);
+        lines.push(tag + ' ' + D.itemName(id));
       });
       (d.alternatives || []).forEach((id) => {
-        const t = tallies[id];
-        const votes = t ? ' (♥' + t.love + ' ?' + t.maybe + ' ✕' + t.skip + ')' : '';
-        lines.push('[ALTERNATIVA] ' + D.itemName(id) + votes);
+        lines.push('[ALTERNATIVA] ' + D.itemName(id));
       });
       if (d.isOutingChoice) {
         d.outings.forEach((id) => {
-          const t = tallies[id] || { love: 0, maybe: 0, skip: 0 };
-          lines.push('[PLANO 29/12] ' + D.itemName(id) + ' (♥' + t.love + ' ?' + t.maybe + ' ✕' + t.skip + ')');
+          lines.push('[PLANO 29/12] ' + D.itemName(id));
         });
       }
       (d.restaurants || []).forEach((rid) => {
         const st = (org.statuses || {})[rid];
         if (st === 'removed') return;
         const r = D.restaurants[rid];
-        const t = tallies[rid];
-        const votes = t ? ' (♥' + t.love + ' ?' + t.maybe + ' ✕' + t.skip + ')' : '';
-        lines.push('[RESTAURANTE · ' + r.price + '] ' + r.name + ' — ' + (r.neighborhood || '') + votes);
+        lines.push('[RESTAURANTE · ' + r.price + '] ' + r.name + ' — ' + (r.neighborhood || ''));
       });
       lines.push('');
     });
@@ -688,7 +555,6 @@
       return next;
     });
     renderAllDays();
-    refreshAllCounts();
   }
 
   /* ---------------- Render geral ---------------- */
@@ -706,8 +572,7 @@
       }
       wrap.appendChild(renderDaySection(day));
     });
-    wireFeedback(wrap);
-    refreshAllCounts();
+    renderGeneralComments();
   }
 
   /* ---------------- Eventos globais ---------------- */
@@ -799,9 +664,6 @@
     $('#hero-cta').addEventListener('click', () => {
       $('#roteiro').scrollIntoView({ behavior: 'smooth' });
     });
-    $('#btn-jump-results').addEventListener('click', () => {
-      $('#resultados').scrollIntoView({ behavior: 'smooth' });
-    });
 
     // Comentários
     document.addEventListener('submit', async (e) => {
@@ -827,17 +689,17 @@
     });
     $('#btn-print').addEventListener('click', () => window.print());
     $('#btn-export-json').addEventListener('click', async () => {
-      download('avaliacoes-sao-paulo.json', await Store.exportJSON(), 'application/json');
+      download('sugestoes-sao-paulo.json', await Store.exportJSON(), 'application/json');
     });
     $('#btn-export-csv').addEventListener('click', async () => {
-      download('avaliacoes-sao-paulo.csv', await Store.exportCSV(), 'text/csv;charset=utf-8');
+      download('sugestoes-sao-paulo.csv', await Store.exportCSV(), 'text/csv;charset=utf-8');
     });
     $('#btn-reset').addEventListener('click', async () => {
-      if (confirm('Apagar TODAS as avaliações e comentários salvos neste navegador? Esta ação não pode ser desfeita.')) {
+      if (confirm('Apagar TODAS as sugestões e comentários salvos neste navegador? Esta ação não pode ser desfeita.')) {
         try {
           await Store.resetAll();
           renderAllDays();
-          toast('Avaliações apagadas.');
+          toast('Sugestões apagadas.');
         } catch (err) {
           toast(err.message || 'Não foi possível apagar os dados.');
         }
@@ -952,12 +814,11 @@
     const banner = $('#storage-banner');
     banner.style.display = '';
     banner.innerHTML = demo
-      ? '<div class="notice" style="margin:0"><span class="icon" aria-hidden="true">🔒</span><div><strong>Modo demonstração:</strong> as avaliações ficam salvas <strong>apenas neste navegador</strong> (localStorage) e <strong>não sincronizam</strong> entre dispositivos. Para votação compartilhada da família, configure o Supabase seguindo o README.</div></div>'
-      : '<div class="notice notice-green" style="margin:0"><span class="icon" aria-hidden="true">🌐</span><div><strong>Votação compartilhada ativa:</strong> as avaliações de todos aparecem aqui em tempo real, sem cadastro e sem coletar nomes ou e-mails.</div></div>';
+      ? '<div class="notice" style="margin:0"><span class="icon" aria-hidden="true">🔒</span><div><strong>Modo demonstração:</strong> as sugestões ficam salvas <strong>apenas neste navegador</strong> (localStorage) e <strong>não sincronizam</strong> entre dispositivos. Para compartilhar as sugestões da família, configure o Supabase seguindo o README.</div></div>'
+      : '<div class="notice notice-green" style="margin:0"><span class="icon" aria-hidden="true">🌐</span><div><strong>Sugestões compartilhadas ativas:</strong> os comentários de todos aparecem aqui em tempo real, sem cadastro e sem coletar nomes ou e-mails.</div></div>';
 
     wireGlobal();
     selectDay('d1');
-    renderResults();
   }
 
   window.SPApp = { currentDay: () => currentDay };

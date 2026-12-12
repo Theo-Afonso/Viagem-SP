@@ -10,7 +10,7 @@
    garantida por Row Level Security no banco (ver supabase/schema.sql).
 
    Sem Supabase configurado, o site funciona em MODO DEMO:
-   avaliações ficam apenas no localStorage deste navegador e
+   as sugestões ficam apenas no localStorage deste navegador e
    NÃO são compartilhadas entre dispositivos.
    ============================================================ */
 

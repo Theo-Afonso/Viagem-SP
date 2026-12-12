@@ -922,7 +922,7 @@
       notice: {
         type: 'green',
         icon: '🌳',
-        html: '<strong>Como funciona o dia 29:</strong> são três planos <em>mutuamente exclusivos</em>. Vote no que preferem e o resumo coletivo mostra o favorito — mas a decisão final é do grupo, no dia. <strong>A ideia da Serra da Cantareira (Pedra Grande) ficou de fora:</strong> o núcleo abre de quarta a domingo e o dia 29/12 é terça — além da trilha ser longa, o parque não abre.' 
+        html: '<strong>Como funciona o dia 29:</strong> são três planos <em>mutuamente exclusivos</em> — a gente conversa e escolhe um. <strong>A ideia da Serra da Cantareira (Pedra Grande) ficou de fora:</strong> o núcleo abre de quarta a domingo e o dia 29/12 é terça — além da trilha ser longa, o parque não abre.' 
       }
     },
     {

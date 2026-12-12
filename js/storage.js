@@ -1,9 +1,9 @@
 /* ============================================================
-   storage.js — Persistência anônima das avaliações e comentários
+   storage.js — Persistência anônima dos comentários e sugestões
    ------------------------------------------------------------
    ARQUITETURA: sem backend configurado, os dados ficam no
-   localStorage deste navegador. Isso significa que o feedback
-   NÃO sincroniza automaticamente entre dispositivos diferentes.
+   localStorage deste navegador. Isso significa que as sugestões
+   NÃO sincronizam automaticamente entre dispositivos diferentes.
 
    O módulo expõe uma interface única (FeedbackProvider). Para
    ativar persistência compartilhada (ex.: Supabase), basta
@@ -25,13 +25,12 @@
       const raw = localStorage.getItem(STORE_KEY);
       const parsed = raw ? JSON.parse(raw) : {};
       return {
-        votes: parsed.votes || {},      // { "att-masp": "love" | "maybe" | "skip" }
         comments: parsed.comments || [], // { id, dayId|general, text, createdAt }
         organizer: parsed.organizer || {} // { statuses: {...}, order: {...}, finalOuting, notes: {...}, unlocked }
       };
     } catch (e) {
       console.warn('Falha ao ler dados salvos:', e);
-      return { votes: {}, comments: [], organizer: {} };
+      return { comments: [], organizer: {} };
     }
   }
 
@@ -46,31 +45,6 @@
 
   const LocalProvider = {
     name: 'local',
-
-    /** Voto anônimo de um item. value: 'love' | 'maybe' | 'skip' | null (limpar) */
-    setVote(itemId, value) {
-      const store = loadStore();
-      if (value) store.votes[itemId] = value;
-      else delete store.votes[itemId];
-      saveStore(store);
-    },
-
-    /** Votos agregados por item: { love, maybe, skip } */
-    getTallies() {
-      const store = loadStore();
-      const tallies = {};
-      Object.entries(store.votes).forEach(([id, v]) => {
-        if (!tallies[id]) tallies[id] = { love: 0, maybe: 0, skip: 0 };
-        if (tallies[id][v] !== undefined) tallies[id][v] += 1;
-      });
-      return tallies;
-    },
-
-    /** Voto "deste navegador" — usado apenas para marcar o botão ativo.
-        Não existe identidade de participante; um navegador = um voto ativo por item. */
-    getMyVote(itemId) {
-      return loadStore().votes[itemId] || null;
-    },
 
     addComment(dayId, text) {
       const store = loadStore();
@@ -112,12 +86,9 @@
 
     exportCSV() {
       const store = loadStore();
-      const rows = [['tipo', 'id', 'item', 'voto_ou_comentario', 'data']];
-      Object.entries(store.votes).forEach(([id, v]) => {
-        rows.push(['voto', id, window.SPData ? window.SPData.itemName(id) : '', v, '']);
-      });
+      const rows = [['tipo', 'id', 'comentario', 'data']];
       store.comments.forEach((c) => {
-        rows.push(['comentario', c.dayId, '', c.text, c.createdAt]);
+        rows.push(['comentario', c.dayId, c.text, c.createdAt]);
       });
       return rows
         .map((r) => r.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(','))
@@ -142,8 +113,7 @@
   window.SPStorage = LocalProvider;
 
   // Para integrar um backend compartilhado (ex.: Supabase), implemente:
-  //   setVote, getTallies, getMyVote, addComment, getComments,
-  //   setOrganizerState, getOrganizerState, exportJSON, exportCSV,
-  //   resetAll, onChange
+  //   addComment, getComments, setOrganizerState, getOrganizerState,
+  //   exportJSON, exportCSV, resetAll, onChange
   // e atribua: window.SPStorage = MeuProviderSupabase;
 })();

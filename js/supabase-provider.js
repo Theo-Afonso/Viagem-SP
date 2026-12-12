@@ -7,7 +7,7 @@
 
    Privacidade: nenhuma conta, nome ou e-mail. Cada navegador
    gera um identificador aleatório (browser_id) apenas para
-   poder alterar o próprio voto depois.
+   controle interno de sincronização.
    ============================================================ */
 
 (function () {
@@ -28,50 +28,16 @@
   }
 
   const client = window.supabase.createClient(window.SP_CONFIG.supabaseUrl, window.SP_CONFIG.supabaseAnonKey);
-  const myVotes = {}; // itemId -> value
   const listeners = [];
 
   async function fetchAll() {
-    const [votesRes, commentsRes] = await Promise.all([
-      client.from('votes').select('item_id, browser_id, value'),
-      client.from('comments').select('id, day_id, text, created_at')
-    ]);
-    if (votesRes.error) console.warn(' votos:', votesRes.error.message);
+    const commentsRes = await client.from('comments').select('id, day_id, text, created_at');
     if (commentsRes.error) console.warn('comentários:', commentsRes.error.message);
-    return { votes: votesRes.data || [], comments: commentsRes.data || [] };
-  }
-
-  function talliesFrom(rows) {
-    const t = {};
-    rows.forEach((r) => {
-      if (!t[r.item_id]) t[r.item_id] = { love: 0, maybe: 0, skip: 0 };
-      if (t[r.item_id][r.value] !== undefined) t[r.item_id][r.value] += 1;
-    });
-    return t;
+    return { comments: commentsRes.data || [] };
   }
 
   const SupabaseProvider = {
     name: 'supabase',
-
-    async setVote(itemId, value) {
-      const bid = browserId();
-      myVotes[itemId] = value;
-      if (value) {
-        const { error } = await client.from('votes').upsert(
-          { item_id: itemId, browser_id: bid, value },
-          { onConflict: 'item_id,browser_id' }
-        );
-        if (error) console.warn('Falha ao salvar voto:', error.message);
-      } else {
-        const { error } = await client.from('votes').delete().match({ item_id: itemId, browser_id: bid });
-        if (error) console.warn('Falha ao remover voto:', error.message);
-      }
-      await this.refresh();
-    },
-
-    getTallies() { return this._tallies || {}; },
-
-    getMyVote(itemId) { return myVotes[itemId] || null; },
 
     async addComment(dayId, text) {
       const { error } = await client.from('comments').insert({ day_id: dayId || 'general', text: text.trim() });
@@ -103,15 +69,14 @@
     },
 
     async exportJSON() {
-      const { votes, comments } = await fetchAll();
-      return JSON.stringify({ exportedAt: new Date().toISOString(), provider: 'supabase', votes, comments, organizer: this._organizer || {} }, null, 2);
+      const { comments } = await fetchAll();
+      return JSON.stringify({ exportedAt: new Date().toISOString(), provider: 'supabase', comments, organizer: this._organizer || {} }, null, 2);
     },
 
     async exportCSV() {
-      const { votes, comments } = await fetchAll();
-      const rows = [['tipo', 'id', 'item', 'valor', 'data']];
-      votes.forEach((v) => rows.push(['voto', v.item_id, window.SPData.itemName(v.item_id), v.value, '']));
-      comments.forEach((c) => rows.push(['comentario', c.day_id, '', c.text, c.created_at]));
+      const { comments } = await fetchAll();
+      const rows = [['tipo', 'id', 'valor', 'data']];
+      comments.forEach((c) => rows.push(['comentario', c.day_id, c.text, c.created_at]));
       return rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
     },
 
@@ -124,11 +89,7 @@
     onChange(fn) { listeners.push(fn); },
 
     async refresh() {
-      const { votes, comments } = await fetchAll();
-      this._tallies = talliesFrom(votes);
-      const bid = browserId();
-      myVotesClear();
-      votes.filter((v) => v.browser_id === bid).forEach((v) => { myVotes[v.item_id] = v.value; });
+      const { comments } = await fetchAll();
       this._comments = comments;
       try {
         const org = await client.from('organizer_state').select('state').limit(1);
@@ -139,15 +100,12 @@
 
     async init() {
       await this.refresh();
-      // Atualizações em tempo real quando outras pessoas avaliam
+      // Atualizações em tempo real quando outras pessoas comentam
       client.channel('sp-familia')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'votes' }, () => this.refresh())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, () => this.refresh())
         .subscribe();
     }
   };
-
-  function myVotesClear() { Object.keys(myVotes).forEach((k) => delete myVotes[k]); }
 
   async function sha256Hex(text) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));

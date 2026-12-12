@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>São Paulo, em família — 26 a 30 de dezembro de 2026</title>
-  <meta name="description" content="Roteiro proposto para a viagem em família a São Paulo, de 26 a 30 de dezembro de 2026 — com mapas, restaurantes e votação anônima.">
+  <meta name="description" content="Roteiro proposto para a viagem em família a São Paulo, de 26 a 30 de dezembro de 2026 — com mapas, restaurantes e espaço para sugestões.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,9 +21,9 @@
       <div class="topbar-actions">
         <button type="button" class="btn btn-outline btn-sm" id="btn-copy">📋 Copiar resumo</button>
         <button type="button" class="btn btn-outline btn-sm" id="btn-print">🖨️ Imprimir / PDF</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-export-json" title="Exportar avaliações em JSON">JSON</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv" title="Exportar avaliações em CSV">CSV</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-reset" title="Apagar avaliações deste navegador">↺</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-json" title="Exportar sugestões em JSON">JSON</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv" title="Exportar sugestões em CSV">CSV</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-reset" title="Apagar sugestões deste navegador">↺</button>
         <button type="button" class="btn btn-sm" id="btn-organizer">🔑 Organizador</button>
       </div>
     </div>
@@ -51,7 +51,6 @@
       <span class="hero-dates">📅 26–30 de dezembro de 2026 · 5 dias </span>
       <div class="hero-cta-row">
         <button type="button" class="btn btn-light" id="hero-cta">Vamos escolher nosso roteiro</button>
-        <button type="button" class="btn btn-ghost" id="btn-jump-results">Ver o que queremos fazer juntos</button>
       </div>
     </div>
   </section>
@@ -65,10 +64,9 @@
         <p> Fiz esse site para apresentar a vocês o roteiro que pensei para viagem. Ele também inclui  
           algums restaurantes, mas são todos sugestoes, pois a maioria eu não conheço. percebam a opções 
           de mapa que tem disponível no canto, acho que ajuda a enteder a ordem das coisas. </p>
-        <p><strong>Nada aqui está fechado.</strong> Cada atração e cada restaurante tem botões
-          de avaliação anônima — <em>“Quero muito”, “Talvez”, “Prefiro não”</em> — e um espaço para
-          comentários e sugestões. Os votos de todos aparecem somados, ajudando a entender o que todos gostariam de fazer. A realidade é que a gente 
-          pode decidir conversando na hora também, Mas implementei porque achei legal</p>
+        <p><strong>Nada aqui está fechado.</strong> Tudo é sugestão — e há um espaço para
+          comentários e sugestões no fim da página. Mas a ideia é mesmo a gente conversar
+          e decidir juntos, na hora.</p>
         <p> Obviamente em cada dia a gente pode pular o que não interessar ou o que não der tempo.</p>
       </div>
       <aside class="info-card" aria-label="Informações confirmadas da viagem">
@@ -91,22 +89,6 @@
       <div id="days"></div>
     </div>
   </main>
-
-  <!-- Resultados coletivos -->
-  <section class="results-section" id="resultados">
-    <div class="container">
-      <p class="eyebrow">Resumo coletivo</p>
-      <h2 class="section-title">O que queremos fazer juntos</h2>
-      <p class="card-desc" style="max-width:70ch">Soma das avaliações anônimas de todos que abriram este guia.
-        Serve para orientar nossas escolhas — quem decide o roteiro final continuamos sendo nós.</p>
-      <p class="card-desc" style="max-width:70ch; font-size:.82rem; color:var(--ink-faint)">
-        Regras transparentes: <strong>Favorito de todos</strong> — todo mundo que votou escolheu “quero muito”
-        (com pelo menos 3 avaliações); <strong>Favorito do grupo</strong> — 2 ou mais votos positivos;
-        <strong>Opiniões divididas</strong> — aprovação e rejeição empatadas; <strong>Provavelmente dispensável</strong> —
-        2 ou mais “prefiro não”. Votos ausentes não contam como “não”.</p>
-      <div class="results-grid" id="results-grid"></div>
-    </div>
-  </section>
 
   <!-- Comentários gerais -->
   <section class="results-section" id="ideias" style="border-top:0">
@@ -140,7 +122,7 @@
     <form class="dlg-body" id="org-form" method="dialog">
       <h2>Modo organizador</h2>
       <p class="card-desc">Digite o PIN combinado para liberar os controles de edição do itinerário.
-        Visitantes comuns não precisam disso para avaliar e comentar.</p>
+        Visitantes comuns não precisam disso para comentar.</p>
       <input type="password" id="org-pin" autocomplete="off" placeholder="PIN" aria-label="PIN do organizador" required>
       <div class="dlg-actions">
         <button type="button" class="btn btn-outline btn-sm" id="org-cancel">Cancelar</button>

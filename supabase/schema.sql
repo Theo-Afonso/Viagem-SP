@@ -3,15 +3,6 @@
 -- Cole e execute este script no SQL Editor do projeto Supabase.
 -- ============================================================
 
--- Votos anônimos (um voto por item por navegador; pode ser alterado)
-create table if not exists public.votes (
-  item_id    text        not null,
-  browser_id uuid        not null default gen_random_uuid(),
-  value      text        not null check (value in ('love', 'maybe', 'skip')),
-  updated_at timestamptz not null default now(),
-  primary key (item_id, browser_id)
-);
-
 -- Comentários anônimos
 create table if not exists public.comments (
   id         uuid        not null default gen_random_uuid() primary key,
@@ -41,23 +32,9 @@ create extension if not exists pgcrypto;
 
 -- ---------- Row Level Security ----------
 
-alter table public.votes            enable row level security;
 alter table public.comments         enable row level security;
 alter table public.organizer_state  enable row level security;
 alter table public.organizer_secret enable row level security;
-
--- Votos: qualquer pessoa lê os totais; qualquer pessoa registra/atualiza
--- o próprio voto anônimo (sem identidade — limitação aceita e explicada
--- no README: votos anônimos não podem ser criptograficamente vinculados
--- a uma pessoa sem autenticação).
-create policy "leitura pública dos votos" on public.votes
-  for select using (true);
-create policy "inserir voto anônimo" on public.votes
-  for insert with check (char_length(value::text) > 0);
-create policy "atualizar voto anônimo" on public.votes
-  for update using (true) with check (true);
-create policy "remover voto anônimo" on public.votes
-  for delete using (true);
 
 -- Comentários: leitura pública; criação anônima com limite de tamanho
 -- já garantido pelo CHECK da tabela.
@@ -125,5 +102,4 @@ revoke all on function public.save_organizer_state(text, jsonb) from public;
 grant execute on function public.save_organizer_state(text, jsonb) to anon;
 
 -- ---------- Tempo real ----------
-alter publication supabase_realtime add table public.votes;
 alter publication supabase_realtime add table public.comments;
